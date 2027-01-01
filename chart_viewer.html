@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>iReal Chart Viewer</title>
+<style>
+:root{--bg:#fff;--ink:#0b0d10;--bar:#eef0f3;--line:#c5cbd3}
+.dark{--bg:#000;--ink:#f4f1e8;--bar:#15181d;--line:#333a44}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px "Avenir Next",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:2;background:var(--bar);border-bottom:1px solid var(--line);padding:calc(6px + env(safe-area-inset-top)) 10px 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,select{font:inherit;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#input{padding:10px}textarea{box-sizing:border-box;width:100%;height:80px;background:var(--bg);color:var(--ink);font:12px monospace}
+#title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 14px}h1{font-size:22px;margin:0;text-align:center}
+#road{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 4px}#road button{min-height:32px;min-width:36px;color:#fff;border:0;font-weight:700}
+#chart{display:flex;justify-content:center;gap:28px;padding:0 10px}
+.col{flex:none}svg{display:block;width:100%;height:auto;overflow:visible;break-inside:avoid;fill:currentColor;color:var(--ink);font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;scroll-margin-top:70px}
+@media print{@page{size:A4;margin:12mm}:root,.dark{--bg:#fff;--ink:#000}header,#input,#road{display:none}#chart{display:block}.col{width:100%!important}}
+</style></head><body>
+<header><button id="edit">Link</button><select id="songs" aria-label="Song" hidden></select>
+<button id="down" aria-label="Halbton tiefer">−</button><select id="key" aria-label="Tonart"></select><button id="up" aria-label="Halbton höher">+</button>
+<button id="mode">Groß</button><button id="dark">Dunkel</button><button id="full">Vollbild</button><button id="pdf">PDF</button></header>
+<div id="input"><textarea id="url" aria-label="iReal-URL" placeholder="irealb://… hier einfügen"></textarea><button id="go">Chart anzeigen</button> <span id="msg" role="status"></span></div>
+<div id="title"></div><div id="road"></div><div id="chart"></div>
+<script>
+const PRE="1r34LbKcu7",$=id=>document.getElementById(id);
+function decode(s){
+ const ob=p=>{const c=[...p];for(let i=0;i<24;i++)if(i<5||i>9){[c[i],c[49-i]]=[c[49-i],c[i]]}return c.join("")};
+ let r="";while(s.length>50){const p=s.slice(0,50);s=s.slice(50);r+=s.length<2?p:ob(p)}
+ return (r+s).replace(/Kcl/g,"| x").replace(/LZ/g," |").replace(/XyQ/g,"   ");
+}
+function songs(text){
+ const m=text.match(/irealb:\/\/[^"<>]+/);if(!m)throw Error("Kein irealb://-Link gefunden.");
+ let d=m[0].slice(9).trim();try{d=decodeURIComponent(d)}catch(e){throw Error("Der Link ist unvollständig oder beschädigt.")}
+ return d.split("===").filter(s=>s.includes(PRE)).map(s=>{
+  const p=s.split("="),i=p.findIndex(x=>x.startsWith(PRE));
+  return{title:p[0],composer:p[1],style:p[3],key:p[4],data:decode(p[i].slice(PRE.length))}});
+}
+const CHORD=/^([A-GW])([#b]?)((?:sus|add|alt|[\^\-+ohd#b0-9])*)(\/[A-G][#b]?)?/;
+const acc=s=>s.replace(/#/g,"♯").replace(/b/g,"♭");
+function parse(d){
+ const items=[],gaps={};let i=0,cell=0,small=false,m;
+ const add=(t,o={},w=0)=>{items.push({t,cell,small,...o});cell+=w};
+ while(i<d.length){
+  const s=d.slice(i),c=s[0];let n=1;
+  if(m=s.match(/^T(\d\d)/)){add("time",{v:m[1]});n=3}
+  else if(m=s.match(/^\*(\w)/)){add("sect",{v:{i:"Intro",v:"Verse"}[m[1]]||m[1]});n=2}
+  else if(m=s.match(/^N(\d)/)){add("end",{v:m[1]});n=2}
+  else if(m=s.match(/^<(.*?)>/)){add("text",{v:m[1].replace(/^\*\d\d/,"")});n=m[0].length}
+  else if("|[]{}Z".includes(c))add("bar",{v:c});
+  else if("SQf".includes(c))add(c);
+  else if(c==="s")small=true;
+  else if(c==="l")small=false;
+  else if(c==="Y")gaps[Math.floor(cell/16)]=(gaps[Math.floor(cell/16)]||0)+1;
+  else if("xrpn".includes(c))add(c,{},1);
+  else if(c===" ")cell++;
+  else if(c==="("&&(m=s.match(/^\((.*?)\)/))){const a=m[1].match(CHORD);if(a)add("alt",{v:a,cell:Math.max(0,cell-1)});n=m[0].length}
+  else if(m=s.match(CHORD)){add("chord",{v:m},1);n=m[0].length}
+  i+=n;
+ }
+ return{items,gaps,cells:cell};
+}
+const DEMO="irealb://Sara%20Smile%3DHall%20and%20Oates%3D%3DR'n'B%3DD-%3D%3D1r34LbKcu7C%7CQyXT44D-A*%2CS%5B%5D%20QyX%7CrQy%7CXo%23Cs%20%207-GZL-A%20%2ClD-7%2Ci*%2C%5BC%20bBZb%5E7XyG%7CQyX7%5EbB%7CQyXCQ%7CyX7-DZLA%20A/G%7CQ/A%20ALB%7CQyX-GZL77%20D-7D%7BQyXnZLn%207-GZ-LD%2096bEZLC%20bBZL-7%20A-o%23CZLyX%3Een%20%7D%7C%2C*%20.S.D%3C%7CrQyX%7Co%23sC%20%207-GZL-A%20-D%2CBal%20Fi11C%207B%7CQyX*C%2ClB7-Dl%3EoloS%3C%2CD*%2C7%5Bo%23Cs%2CbB%20FZLC%20bXyQ%7CC%2C%5B%5D%20Qo%23CZLQ%7CG/ALA%20A/G%7CQyX7%5EbBQ%7CyXC%7CQyX7-DZLA%20ZBb%20CyX7%5Eb11C%207LZBb%20-A%207-D%7BQyXnZLn7%20-GZL-D%2096bEZLC7LZG-7-D%207%20%7D%3CRepeat%20D%20section%20for%20Solos%3E%20%3D%3D85%3D1";
+const $q=s=>document.querySelectorAll(s),X=c=>46+c*59.5,H=116;
+const COL={A:"#c0362c",B:"#1f65b7",C:"#23804a",D:"#8a46a8",Intro:"#5d6673",Verse:"#a86412"};
+const esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const T=(x,y,s,size,extra="")=>`<text x="${x}" y="${y}" font-size="${size}" ${extra}>${esc(s)}</text>`;
+const L=(a,b,c,d,w=2)=>`<path d="M${a} ${b}L${c} ${d}" stroke="currentColor" stroke-width="${w}" fill="none"/>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.5"/>`;
+const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const SH="C C# D D# E F F# G G# A A# B".split(" "),FL="C Db D Eb E F Gb G Ab A Bb B".split(" ");
+let list=[],song,shift=0,big=false,flats=false;
+const pc=n=>(PC[n[0]]+(n[1]==="#"?1:n[1]==="b"?11:0))%12;
+const tr=n=>shift?(flats?FL:SH)[(pc(n)+shift)%12]:n;
+function chord(v,x,y,size,room){
+ let[,root,a,q,bass]=v;
+ if(root!=="W"){const n=tr(root+a);root=n[0];a=n.slice(1)}else{root="";a=""}
+ const qual=acc(q.replace(/\^/g,"△").replace(/-/g,"−").replace(/h7?/,"ø7").replace(/o/g,"°"));
+ const s=size*.56;
+ let t=root;
+ if(a)t+=`<tspan font-size="${s}" dy="${-size*.4}">${acc(a)}</tspan>`;
+ if(qual)t+=`<tspan font-size="${s}" dy="${a?size*.4:0}" dx="${a?-s*.5:1}">${qual}</tspan>`;
+ let o=`<text x="${x}" y="${y}" font-size="${size}">${t}</text>`;
+ if(bass)o+=T(x+size*.3,y+size*.56,"/"+acc(tr(bass.slice(1))),s);
+ return`<g class="ch" data-x="${x}" data-room="${room}">${o}</g>`;
+}
+function rowsOf(){
+ const{items,gaps,cells}=parse(song.data),last=Math.max(0,Math.ceil(cells/16)-1);
+ const rows=Array.from({length:last+1},(_,i)=>({svg:"",sect:null,gap:gaps[i]||0}));
+ const isC=a=>"chord x r p n".split(" ").includes(a.t);
+ items.forEach(it=>{
+  let r=Math.min(last,Math.floor(it.cell/16)),col=it.cell-r*16,x=X(col),o="";
+  const v=it.v;
+  if(it.t==="bar"){
+   if("]}Z|".includes(v)&&col===0&&r>0){if(v==="|")rows[r].svg+=L(X(0),26,X(0),88);r--;x=X(16)}
+   if(v==="|")o=L(x,26,x,88);
+   if(v==="[")o=L(x,26,x,88)+L(x+6,26,x+6,88);
+   if(v==="]")o=L(x,26,x,88)+L(x-6,26,x-6,88);
+   if(v==="Z")o=L(x-9,26,x-9,88)+L(x,26,x,88,6);
+   if(v==="{")o=L(x,26,x,88,5)+L(x+7,26,x+7,88)+dot(x+13,46)+dot(x+13,66);
+   if(v==="}")o=L(x,26,x,88,5)+L(x-7,26,x-7,88)+dot(x-13,46)+dot(x-13,66);
+  }else if(it.t==="chord"){
+   let room=1;while(col+room<16&&!items.some(a=>a.cell===it.cell+room&&(isC(a)||a.t==="bar")))room++;
+   o=chord(v,x+10,72,it.small?40:54,room*59.5-12);
+  }else if(it.t==="alt")o=chord(v,x+10,20,25,110);
+  else if(it.t==="time"){const[a,b]=v==="12"?["12","8"]:v;o=T(19,50,a,32,'text-anchor="middle"')+L(6,56,32,56,3)+T(19,86,b,32,'text-anchor="middle"')}
+  else if(it.t==="sect"){rows[r].sect=rows[r].sect||[];rows[r].sect.push(v);o=`<rect x="${x-4}" y="-2" rx="4" height="27" width="${v.length*12+16}" style="fill:${COL[v]||"#555"}"/>`+T(x+4,20,v,23,'style="fill:#fff"')}
+  else if(it.t==="end")o=L(x+3,38,x+3,8)+L(x+3,8,X(Math.min(16,col+8))-8,8)+(v==="0"?"":T(x+10,28,v+".",22));
+  else if(it.t==="S")o=T(x+48,22,"S",30,'font-style="italic"')+L(x+45,24,x+69,0,2.5)+dot(x+44,6)+dot(x+70,18);
+  else if(it.t==="Q")o=`<ellipse cx="${x+58}" cy="12" rx="9" ry="12" fill="none" stroke="currentColor" stroke-width="3"/>`+L(x+43,12,x+73,12)+L(x+58,-4,x+58,28);
+  else if(it.t==="f")o=`<path d="M${x+12} 22a15 15 0 0 1 30 0" fill="none" stroke="currentColor" stroke-width="3"/>`+dot(x+27,19);
+  else if(it.t==="text")o=col>9?T(X(16)-8,110,v,20,'text-anchor="end"'):T(x+10,110,v,20);
+  else if(it.t==="x")o=L(x+16,74,x+44,40,6)+dot(x+19,47)+dot(x+41,67);
+  else if(it.t==="r"){const m=x+59;o=L(m-28,74,m,40,6)+L(m-6,74,m+22,40,6)+dot(m-24,47)+dot(m+18,67)+T(m,22,"2",24,'text-anchor="middle"')}
+  else if(it.t==="p")o=L(x+18,74,x+38,40,6);
+  else if(it.t==="n")o=T(x+10,68,"N.C.",32);
+  rows[r].svg+=o;
+ });
+ return rows;
+}
+function draw(){
+ const key=song.key||"C",m=key.match(/^([A-G][#b]?)(-?)/)||[0,"C",""];
+ const to=(pc(m[1])+shift)%12;
+ flats=(m[2]?[2,7,0,5,10,3]:[5,10,3,8,1]).includes(to);
+ $("key").replaceChildren(...SH.map((_,i)=>{const p=(pc(m[1])+i)%12,f=(m[2]?[2,7,0,5,10,3]:[5,10,3,8,1]).includes(p);
+  return new Option(acc((f?FL:SH)[p])+(m[2]?"m":"")+(i?" ("+(i>6?i-12:"+"+i)+")":" (Original)"),i)}));
+ $("key").value=shift;
+ const rows=rowsOf();
+ $("title").innerHTML=`<span>${esc(song.style)}</span><h1>${esc(song.title)}</h1><span>${esc(song.composer)}</span>`;
+ const svg=(r,i)=>`<svg id="r${i}" viewBox="0 -6 1000 ${H+6}" style="margin-top:${r.gap*6}px">${r.svg}</svg>`;
+ $("road").replaceChildren();
+ rows.forEach((r,i)=>(r.sect||[]).forEach(s=>{const b=document.createElement("button");b.textContent=s;b.style.background=COL[s]||"#555";b.onclick=()=>$("r"+i).scrollIntoView({behavior:"smooth"});$("road").append(b)}));
+ // pick one or two columns, whichever gives larger chords
+ const box=$("chart"),aw=innerWidth-20,ah=Math.max(300,innerHeight-box.getBoundingClientRect().top-scrollY-8);
+ const height=a=>a.reduce((s,r)=>s+(H+6)/1000+r.gap*.006,0);
+ let cols=[rows],w=Math.min(aw,ah/height(rows));
+ if(!big&&rows.length>5){
+  let cut=Math.ceil(rows.length/2);
+  for(const d of[0,1,-1])if(rows[cut+d]?.sect){cut+=d;break}
+  const two=[rows.slice(0,cut),rows.slice(cut)],w2=Math.min((aw-28)/2,ah/Math.max(...two.map(height)));
+  if(w2>w){cols=two;w=w2}
+ }
+ if(big)w=Math.min(aw,1300);
+ let n=0;box.innerHTML=cols.map(c=>`<div class="col" style="width:${w}px">${c.map(r=>svg(r,n++)).join("")}</div>`).join("");
+ $q(".ch").forEach(e=>{const len=e.getBBox().width,room=+e.dataset.room,x=+e.dataset.x;
+  if(len>room)e.setAttribute("transform",`translate(${x} 0) scale(${room/len} 1) translate(${-x} 0)`)});
+ document.title=song.title;save();
+}
+const save=()=>{try{localStorage.setItem("irv",JSON.stringify({u:$("url").value,s:shift,i:$("songs").selectedIndex,d:document.body.className}))}catch(e){}};
+function pick(i,s=0){song=list[i];shift=s;$("songs").selectedIndex=i;draw()}
+function load(i=0,s=0){
+ $("msg").textContent="";
+ try{const l=songs($("url").value);if(!l.length)throw Error("Im Link wurde kein Song gefunden.");
+  list=l;$("songs").replaceChildren(...l.map((x,k)=>new Option(x.title,k)));$("songs").hidden=l.length<2;$("input").hidden=true;pick(l[i]?i:0,s)}
+ catch(e){$("input").hidden=false;$("msg").textContent=e.message}
+}
+const trans=d=>{if(song){shift=(shift+d+12)%12;draw()}};
+$("go").onclick=()=>load();
+$("edit").onclick=()=>{$("input").hidden=!$("input").hidden;song&&draw()};
+$("songs").onchange=e=>pick(+e.target.value);
+$("key").onchange=e=>{shift=+e.target.value;draw()};
+$("up").onclick=()=>trans(1);$("down").onclick=()=>trans(-1);
+$("mode").onclick=()=>{big=!big;$("mode").textContent=big?"Ganze Seite":"Groß";song&&draw()};
+$("dark").onclick=()=>{document.body.classList.toggle("dark");save()};
+const page=d=>scrollBy({top:d*innerHeight*.7,behavior:"smooth"});
+$("chart").onclick=e=>{if(big)page(e.clientY>innerHeight/2?1:-1)};
+addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")return;
+ const d=["PageDown","ArrowDown","ArrowRight"].includes(e.key)?1:["PageUp","ArrowUp","ArrowLeft"].includes(e.key)?-1:0;
+ if(d){e.preventDefault();page(d)}});
+const awake=()=>navigator.wakeLock?.request("screen").catch(()=>{});
+document.addEventListener("pointerdown",awake,{once:true});
+document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"&&awake());
+$("full").onclick=()=>{const d=document,e=d.documentElement;
+ if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else(e.requestFullscreen||e.webkitRequestFullscreen)?.call(e)};
+$("pdf").onclick=()=>song&&print();
+addEventListener("resize",()=>song&&draw());
+let st={};try{st=JSON.parse(localStorage.getItem("irv"))||{}}catch(e){}
+$("url").value=st.u||DEMO;document.body.className=st.d||"";load(st.i||0,st.s||0);
+</script></body></html>
