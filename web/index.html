@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>iReal Chart Viewer</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>Chart Viewer</title>
 <style>
 :root{--bg:#fff;--ink:#0b0d10;--bar:#eef0f3;--line:#c5cbd3}
 .dark{--bg:#000;--ink:#f4f1e8;--bar:#15181d;--line:#333a44}
@@ -8,31 +8,83 @@ header{position:sticky;top:0;z-index:2;background:var(--bar);border-bottom:1px s
 button,select{font:inherit;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 #input{padding:10px}textarea{box-sizing:border-box;width:100%;height:80px;background:var(--bg);color:var(--ink);font:12px monospace}
 #title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 14px}h1{font-size:22px;margin:0;text-align:center}
-#road{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 4px}#road button{min-height:32px;min-width:36px;color:#fff;border:0;font-weight:700}
+#exit{display:none}.stage header,.stage #input,.stage #road{display:none}.stage #exit{display:block;position:fixed;z-index:4;top:calc(4px + env(safe-area-inset-top));right:6px;opacity:.6}.stage #title{padding:calc(4px + env(safe-area-inset-top)) 210px 4px 14px}#road[hidden]{display:none}#road{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 4px}#road button{min-height:32px;min-width:36px;color:#fff;border:0;font-weight:700}
 #chart{display:flex;justify-content:center;gap:28px;padding:0 10px}
 .col{flex:none}svg{display:block;width:100%;height:auto;overflow:visible;break-inside:avoid;fill:currentColor;color:var(--ink);font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;scroll-margin-top:70px}
-@media print{@page{size:A4;margin:12mm}:root,.dark{--bg:#fff;--ink:#000}header,#input,#road{display:none}#chart{display:block}.col{width:100%!important}}
+.page{max-width:760px;margin:auto;padding:12px 16px}.page li{margin:6px 0;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.row input{font:inherit;min-height:44px;padding:0 8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-width:0}
+#src{height:110px;font-size:16px}#prev{border:1px solid var(--line);padding:8px;touch-action:manipulation}
+#prev svg{scroll-margin:60px 0 360px}#editor{padding-bottom:370px}
+#kb{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--bar);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));max-height:55vh;overflow:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#kb div{display:flex;flex-wrap:wrap;gap:5px;max-width:760px;margin:0 auto 5px}#kb button,#kb select{flex:1;min-width:52px;padding:0 6px}#kb .root{font-size:24px;font-weight:700;min-height:52px}#kb select{flex:2}@media(max-width:500px){#kb{max-height:60vh;padding:4px}#kb div{gap:3px;margin-bottom:3px}#kb button,#kb select{min-width:34px;min-height:36px;padding:0 2px;font-size:13px}#kb .root{min-height:40px;font-size:19px}#editor input{flex:1 1 40%}#prev{padding:2px}}#kb .on{background:#1f65b7;color:#fff}
+@media print{@page{size:A4;margin:12mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}:root:has(.dark){background:#000}#exit{display:none!important}header,#input,#road{display:none}#chart{display:block}.col{width:var(--pw)!important;margin:auto}}
+/* calm, high-contrast theme */
+:root{--bg:#fff;--ink:#111;--bar:#fff;--line:#e4e6e9;--rule:#868d96;--soft:#f2f3f5}
+.dark{--bg:#121212;--ink:#e8e8e8;--bar:#121212;--line:#2a2d31;--rule:#7b828b;--soft:#222427}
+header{gap:2px;padding-left:8px;padding-right:8px}header button,header select{border:0;background:transparent;font-size:15px;padding:0 10px}
+header button:active,header select:active{background:var(--soft)}#vc{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
+button,select,.row input,textarea{border-radius:10px}.page button,.page select,#input button,#kb button,#kb select{border-color:transparent;background-color:var(--soft)}
+#kb .on{background-color:var(--ink);color:var(--bg)}button:focus-visible,select:focus-visible{outline:3px solid #2f7ddb}
+#title{color:var(--rule);font-size:14px}#title h1{color:var(--ink)}#road button{background:var(--soft);color:var(--ink)}
+svg .bar path{stroke:var(--rule)}svg .bar circle{fill:var(--rule)}
+.stage #smode{display:block;position:fixed;z-index:4;top:calc(4px + env(safe-area-inset-top));right:58px;opacity:.6}#smode{display:none}
+@media print{#smode{display:none!important}}
+#vc[hidden]{display:none}#url0{height:64px;border:1px solid var(--line);padding:10px;font-size:14px}#start h1{font-size:28px;margin:16px 0}
+#help{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M9.5%209.5a2.5%202.5%200%201%201%203.5%202.3c-.7.3-1%20.9-1%201.7M12%2017h0%22/%3E%3C/svg%3E")}#edit{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h6l2%202h10v11H3z%22/%3E%3C/svg%3E")}#make{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020l1-4L16%205l3%203L8%2019zM14%207l3%203%22/%3E%3C/svg%3E")}#lang{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M3%2012h18M12%203c4%205%204%2013%200%2018-4-5-4-13%200-18%22/%3E%3C/svg%3E")}#mode{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M15%2015l5%205M7%2010h6M10%207v6%22/%3E%3C/svg%3E")}#smode{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M15%2015l5%205M7%2010h6M10%207v6%22/%3E%3C/svg%3E")}#dark{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2014A8%208%200%201%201%2010%204a7%207%200%200%200%2010%2010z%22/%3E%3C/svg%3E")}#full{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209V4h5M15%204h5v5M20%2015v5h-5M9%2020H4v-5%22/%3E%3C/svg%3E")}#pdf{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v12M7%2011l5%205%205-5M5%2021h14%22/%3E%3C/svg%3E")}#save{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v12M7%2011l5%205%205-5M5%2021h14%22/%3E%3C/svg%3E")}#s1{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%204l13%208-13%208z%22/%3E%3C/svg%3E")}#go{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%204l13%208-13%208z%22/%3E%3C/svg%3E")}#demo{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2018V5l11-2v13%22/%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2218%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2216%22%20r%3D%223%22/%3E%3C/svg%3E")}#s2{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020l1-4L16%205l3%203L8%2019zM14%207l3%203%22/%3E%3C/svg%3E")}#new{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22/%3E%3C/svg%3E")}#show{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012s4-7%2010-7%2010%207%2010%207-4%207-10%207-10-7-10-7z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22/%3E%3C/svg%3E")}.big #mode,.big #smode{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M15%2015l5%205M7%2010h6%22/%3E%3C/svg%3E")}.dark #dark{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22/%3E%3Cpath%20d%3D%22M12%202v3M12%2019v3M2%2012h3M19%2012h3M5%205l2%202M17%2017l2%202M5%2019l2-2M17%207l2-2%22/%3E%3C/svg%3E")}#help::before,#edit::before,#make::before,#lang::before,#mode::before,#smode::before,#dark::before,#full::before,#pdf::before,#save::before,#s1::before,#go::before,#demo::before,#s2::before,#new::before,#show::before{content:"";display:inline-block;flex:none;width:21px;height:21px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}#help,#edit,#make,#lang,#mode,#smode,#dark,#full,#pdf,#save,#s1,#go,#demo,#s2,#new,#show{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+header{gap:4px;border-bottom-width:1px}header button{flex-direction:column;gap:2px!important;font-size:12px!important;min-width:58px;padding:4px 6px;min-height:50px}
+header button[aria-current]{background:var(--soft);font-weight:700}#vc{align-items:center}
+#trans{display:inline-flex;align-items:center;background:var(--soft);border-radius:12px;margin-right:8px}#trans button{font-size:24px!important;min-width:46px}#trans select{font-weight:700}
+#trans::before{content:"♪";padding-left:10px;font-size:20px}
+#s1,#go,#save{background:#1f65b7!important;color:#fff}
+.row label{display:flex;flex-direction:column;font-size:12px;color:var(--rule);flex:1 1 140px;gap:2px}
+#kb div[data-l]::before{content:attr(data-l);flex-basis:100%;font-size:11px;color:var(--rule)}#kb .del{color:#c0362c;font-weight:700}#kb .root{background:var(--bg);border:1px solid var(--rule)}
+@media(max-width:500px){#kb div[data-l]::before{content:none}header button{min-width:48px;font-size:10px!important}}
 </style></head><body>
-<header><button id="edit">Link</button><select id="songs" aria-label="Song" hidden></select>
-<button id="down" aria-label="Halbton tiefer">−</button><select id="key" aria-label="Tonart"></select><button id="up" aria-label="Halbton höher">+</button>
-<button id="mode">Groß</button><button id="dark">Dunkel</button><button id="full">Vollbild</button><button id="pdf">PDF</button></header>
-<div id="input"><textarea id="url" aria-label="iReal-URL" placeholder="irealb://… hier einfügen"></textarea><button id="go">Chart anzeigen</button> <span id="msg" role="status"></span></div>
-<div id="title"></div><div id="road"></div><div id="chart"></div>
+<header><button id="lang">English</button><button id="help">Hilfe</button><button id="edit">Öffnen</button><button id="make">Editor</button><span id="vc"><select id="songs" aria-label="Song" hidden></select>
+<span id="trans"><button id="down" aria-label="Halbton tiefer">−</button><select id="key" aria-label="Tonart"></select><button id="up" aria-label="Halbton höher">+</button></span>
+<button id="mode">Groß</button><button id="dark">Dunkel</button><button id="full">Vollbild</button><button id="pdf">PDF</button></span></header>
+<section id="start" class="page"><h1>Willkommen</h1><textarea id="url0" aria-label="iReal-URL" placeholder="irealb://…"></textarea>
+<div class="row"><button id="s1"></button><button id="demo"></button><button id="s2"></button></div><ul>
+<li><b>Öffnen:</b> iReal-Link oben einfügen und „Starten“ tippen. Später kannst du über „Öffnen“ auch eine gespeicherte .html-Datei wählen.</li>
+<li><b>Tonart:</b> mit − / + oder der Auswahl transponieren.</li>
+<li><b>Ansicht:</b> „Groß“ für volle Breite (tippen zum Blättern, Pedal geht auch), „Dunkel“ für die Bühne, „Vollbild“.</li>
+<li><b>Teile:</b> in der Ansicht „Groß“ springen die Tasten zum Abschnitt.</li>
+<li><b>Schreiben:</b> „Editor“ öffnet den gezeigten Song, „Neu“ beginnt ein leeres Chart. Im Chart eine Zelle antippen, dann auf der Tastatur Grundton und Typ wählen. Der Cursor springt von selbst weiter.</li>
+<li><b>Sichern:</b> „Datei speichern“ im Editor erzeugt eine .html-Datei, die auch iReal Pro importieren kann. „PDF“ speichert das Chart als PDF-Datei.</li>
+</ul><h2>So findest du Charts</h2><ul>
+<li>Öffne das <a href="https://forums.irealpro.com" target="_blank" rel="noopener">iReal-Pro-Forum</a> und suche nach dem Songtitel. Zum Herunterladen brauchst du kein Konto.</li>
+<li>Halte den Song-Link im Beitrag gedrückt (am Computer: Rechtsklick) und wähle „Link kopieren“. Ein kurzes Tippen würde iReal Pro öffnen.</li>
+<li>Link oben einfügen und „Starten“ tippen. Playlists funktionieren auch.</li>
+<li>Eigene Songs aus iReal Pro: Teilen → Chart exportieren → iReal-Pro-Format, per Mail an dich senden und den Link kopieren.</li>
+<li>MusicXML-Dateien kann dieser Viewer nicht öffnen.</li>
+</ul></section>
+<section id="viewer">
+<div id="input"><p><input type="file" id="file" accept=".html,.htm,.txt" aria-label="Datei öffnen"></p><textarea id="url" aria-label="iReal-URL" placeholder="irealb://… hier einfügen"></textarea><button id="go">Chart anzeigen</button> <span id="msg" role="status"></span></div>
+<div id="title"></div><div id="road"></div><div id="chart"></div><button id="exit" aria-label="Exit full screen">✕</button><button id="smode"></button></section>
+<section id="editor" class="page">
+<div class="row"><label><span id="lT"></span><input id="eT" placeholder="Titel"></label><label><span id="lC"></span><input id="eC" placeholder="Nachname Vorname"></label><label><span id="lS"></span><input id="eS" placeholder="Stil"></label><label><span id="lK"></span><select id="eK" aria-label="Tonart"></select></label></div>
+<p id="info"></p><div id="prev"></div>
+<details><summary id="rawL"></summary><textarea id="src" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></details>
+<div class="row"><button id="new">Neu</button><button id="save">Datei speichern</button><button id="show">Im Viewer zeigen</button></div><div id="kb"></div></section>
 <script>
+let lang="de";try{lang=localStorage.getItem("irvLang")||(navigator.language.startsWith("de")?"de":"en")}catch(e){}
+const t=(de,en)=>lang==="en"?en:de;
 const PRE="1r34LbKcu7",$=id=>document.getElementById(id);
 function decode(s){
  const ob=p=>{const c=[...p];for(let i=0;i<24;i++)if(i<5||i>9){[c[i],c[49-i]]=[c[49-i],c[i]]}return c.join("")};
  let r="";while(s.length>50){const p=s.slice(0,50);s=s.slice(50);r+=s.length<2?p:ob(p)}
  return (r+s).replace(/Kcl/g,"| x").replace(/LZ/g," |").replace(/XyQ/g,"   ");
 }
+const scramble=s=>{const ob=p=>{const c=[...p];for(let i=0;i<24;i++)if(i<5||i>9){[c[i],c[49-i]]=[c[49-i],c[i]]}return c.join("")};let r="";while(s.length>50){const p=s.slice(0,50);s=s.slice(50);r+=s.length<2?p:ob(p)}return r+s};
 function songs(text){
- const m=text.match(/irealb:\/\/[^"<>]+/);if(!m)throw Error("Kein irealb://-Link gefunden.");
- let d=m[0].slice(9).trim();try{d=decodeURIComponent(d)}catch(e){throw Error("Der Link ist unvollständig oder beschädigt.")}
- return d.split("===").filter(s=>s.includes(PRE)).map(s=>{
-  const p=s.split("="),i=p.findIndex(x=>x.startsWith(PRE));
-  return{title:p[0],composer:p[1],style:p[3],key:p[4],data:decode(p[i].slice(PRE.length))}});
+ const m=text.match(/irealb(?:ook)?:\/\/[^"<>]+/);if(!m)throw Error(t("Kein iReal-Link gefunden.","No iReal link found."));
+ const book=m[0].startsWith("irealbook");let d=m[0].replace(/^\w+:\/\//,"").trim();
+ try{d=decodeURIComponent(d)}catch(e){throw Error(t("Der Link ist unvollständig oder beschädigt.","The link is incomplete or damaged."))}
+ const mk=(p,i,data)=>({title:p[0],composer:p[1],style:p[book?2:3],key:p[book?3:4],data,parts:p,i,book});
+ if(book){const p=d.split("="),out=[];for(let k=0;k+5<p.length;k+=6)out.push(mk(p.slice(k,k+6),5,p[k+5]));return out}
+ return d.split("===").filter(s=>s.includes(PRE)).map(s=>{const p=s.split("="),i=p.findIndex(x=>x.startsWith(PRE));return mk(p,i,decode(p[i].slice(PRE.length)))});
 }
-const CHORD=/^([A-GW])([#b]?)((?:sus|add|alt|[\^\-+ohd#b0-9])*)(\/[A-G][#b]?)?/;
+const CHORD=/^([A-GW])([#b]?)((?:sus|add|alt|min|maj|\(add\d+\)|[\^\-+ohd#b0-9])*)(\/[A-G][#b]?)?/;
 const acc=s=>s.replace(/#/g,"♯").replace(/b/g,"♭");
 function parse(d){
  const items=[],gaps={};let i=0,cell=0,small=false,m;
@@ -50,15 +102,16 @@ function parse(d){
   else if(c==="Y")gaps[Math.floor(cell/16)]=(gaps[Math.floor(cell/16)]||0)+1;
   else if("xrpn".includes(c))add(c,{},1);
   else if(c===" ")cell++;
-  else if(c==="("&&(m=s.match(/^\((.*?)\)/))){const a=m[1].match(CHORD);if(a)add("alt",{v:a,cell:Math.max(0,cell-1)});n=m[0].length}
+  else if(c==="("&&(m=s.match(/^\(((?:[^()]|\([^()]*\))*)\)/))){const a=m[1].match(CHORD);if(a)add("alt",{v:a,cell:Math.max(0,cell-1)});n=m[0].length}
   else if(m=s.match(CHORD)){add("chord",{v:m},1);n=m[0].length}
   i+=n;
  }
  return{items,gaps,cells:cell};
 }
-const DEMO="irealb://Sara%20Smile%3DHall%20and%20Oates%3D%3DR'n'B%3DD-%3D%3D1r34LbKcu7C%7CQyXT44D-A*%2CS%5B%5D%20QyX%7CrQy%7CXo%23Cs%20%207-GZL-A%20%2ClD-7%2Ci*%2C%5BC%20bBZb%5E7XyG%7CQyX7%5EbB%7CQyXCQ%7CyX7-DZLA%20A/G%7CQ/A%20ALB%7CQyX-GZL77%20D-7D%7BQyXnZLn%207-GZ-LD%2096bEZLC%20bBZL-7%20A-o%23CZLyX%3Een%20%7D%7C%2C*%20.S.D%3C%7CrQyX%7Co%23sC%20%207-GZL-A%20-D%2CBal%20Fi11C%207B%7CQyX*C%2ClB7-Dl%3EoloS%3C%2CD*%2C7%5Bo%23Cs%2CbB%20FZLC%20bXyQ%7CC%2C%5B%5D%20Qo%23CZLQ%7CG/ALA%20A/G%7CQyX7%5EbBQ%7CyXC%7CQyX7-DZLA%20ZBb%20CyX7%5Eb11C%207LZBb%20-A%207-D%7BQyXnZLn7%20-GZL-D%2096bEZLC7LZG-7-D%207%20%7D%3CRepeat%20D%20section%20for%20Solos%3E%20%3D%3D85%3D1";
-const $q=s=>document.querySelectorAll(s),X=c=>46+c*59.5,H=116;
-const COL={A:"#c0362c",B:"#1f65b7",C:"#23804a",D:"#8a46a8",Intro:"#5d6673",Verse:"#a86412"};
+
+const $q=s=>document.querySelectorAll(s),X=c=>46+c*CW,H=116;
+let CW=59.5,tall=false;
+const COL={};
 const esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const T=(x,y,s,size,extra="")=>`<text x="${x}" y="${y}" font-size="${size}" ${extra}>${esc(s)}</text>`;
 const L=(a,b,c,d,w=2)=>`<path d="M${a} ${b}L${c} ${d}" stroke="currentColor" stroke-width="${w}" fill="none"/>`;
@@ -72,10 +125,10 @@ function chord(v,x,y,size,room){
  let[,root,a,q,bass]=v;
  if(root!=="W"){const n=tr(root+a);root=n[0];a=n.slice(1)}else{root="";a=""}
  const qual=acc(q.replace(/\^/g,"△").replace(/-/g,"−").replace(/h7?/,"ø7").replace(/o/g,"°"));
- const s=size*.56;
+ const s=size*.64;
  let t=root;
- if(a)t+=`<tspan font-size="${s}" dy="${-size*.4}">${acc(a)}</tspan>`;
- if(qual)t+=`<tspan font-size="${s}" dy="${a?size*.4:0}" dx="${a?-s*.5:1}">${qual}</tspan>`;
+ if(a)t+=`<tspan font-size="${s}" dy="${-size*.46}">${acc(a)}</tspan>`;
+ if(qual)t+=`<tspan font-size="${s}" dy="${a?size*.54:0}" dx="${a?-s*.45:1}">${qual}</tspan>`;
  let o=`<text x="${x}" y="${y}" font-size="${size}">${t}</text>`;
  if(bass)o+=T(x+size*.3,y+size*.56,"/"+acc(tr(bass.slice(1))),s);
  return`<g class="ch" data-x="${x}" data-room="${room}">${o}</g>`;
@@ -88,7 +141,7 @@ function rowsOf(){
   let r=Math.min(last,Math.floor(it.cell/16)),col=it.cell-r*16,x=X(col),o="";
   const v=it.v;
   if(it.t==="bar"){
-   if("]}Z|".includes(v)&&col===0&&r>0){if(v==="|")rows[r].svg+=L(X(0),26,X(0),88);r--;x=X(16)}
+   if("]}Z|".includes(v)&&col===0&&r>0){if(v==="|")rows[r].svg+=`<g class="bar">${L(X(0),26,X(0),88)}</g>`;r--;x=X(16)}
    if(v==="|")o=L(x,26,x,88);
    if(v==="[")o=L(x,26,x,88)+L(x+6,26,x+6,88);
    if(v==="]")o=L(x,26,x,88)+L(x-6,26,x-6,88);
@@ -97,20 +150,21 @@ function rowsOf(){
    if(v==="}")o=L(x,26,x,88,5)+L(x-7,26,x-7,88)+dot(x-13,46)+dot(x-13,66);
   }else if(it.t==="chord"){
    let room=1;while(col+room<16&&!items.some(a=>a.cell===it.cell+room&&(isC(a)||a.t==="bar")))room++;
-   o=chord(v,x+10,72,it.small?40:54,room*59.5-12);
+   const pad=items.some(a=>a.t==="bar"&&a.cell===it.cell&&a.v==="{")?24:items.some(a=>a.t==="bar"&&a.cell===it.cell&&a.v==="[")?14:10;
+   o=chord(v,x+pad,72,tall?(it.small?50:68):big?(it.small?46:64):(it.small?40:54),room*CW-pad-2-(items.some(a=>a.t==="bar"&&a.cell===it.cell+room&&a.v==="}")?16:0));
   }else if(it.t==="alt")o=chord(v,x+10,20,25,110);
   else if(it.t==="time"){const[a,b]=v==="12"?["12","8"]:v;o=T(19,50,a,32,'text-anchor="middle"')+L(6,56,32,56,3)+T(19,86,b,32,'text-anchor="middle"')}
-  else if(it.t==="sect"){rows[r].sect=rows[r].sect||[];rows[r].sect.push(v);o=`<rect x="${x-4}" y="-2" rx="4" height="27" width="${v.length*12+16}" style="fill:${COL[v]||"#555"}"/>`+T(x+4,20,v,23,'style="fill:#fff"')}
+  else if(it.t==="sect"){rows[r].sect=rows[r].sect||[];rows[r].sect.push(v);o=`<rect x="${x-4}" y="-2" rx="4" height="27" width="${v.length*12+16}" style="fill:${"var(--ink)"}"/>`+T(x+4,20,v,23,'style="fill:var(--bg)"')}
   else if(it.t==="end")o=L(x+3,38,x+3,8)+L(x+3,8,X(Math.min(16,col+8))-8,8)+(v==="0"?"":T(x+10,28,v+".",22));
   else if(it.t==="S")o=T(x+48,22,"S",30,'font-style="italic"')+L(x+45,24,x+69,0,2.5)+dot(x+44,6)+dot(x+70,18);
   else if(it.t==="Q")o=`<ellipse cx="${x+58}" cy="12" rx="9" ry="12" fill="none" stroke="currentColor" stroke-width="3"/>`+L(x+43,12,x+73,12)+L(x+58,-4,x+58,28);
   else if(it.t==="f")o=`<path d="M${x+12} 22a15 15 0 0 1 30 0" fill="none" stroke="currentColor" stroke-width="3"/>`+dot(x+27,19);
   else if(it.t==="text")o=col>9?T(X(16)-8,110,v,20,'text-anchor="end"'):T(x+10,110,v,20);
   else if(it.t==="x")o=L(x+16,74,x+44,40,6)+dot(x+19,47)+dot(x+41,67);
-  else if(it.t==="r"){const m=x+59;o=L(m-28,74,m,40,6)+L(m-6,74,m+22,40,6)+dot(m-24,47)+dot(m+18,67)+T(m,22,"2",24,'text-anchor="middle"')}
+  else if(it.t==="r"){const m=x+CW;o=L(m-28,74,m,40,6)+L(m-6,74,m+22,40,6)+dot(m-24,47)+dot(m+18,67)+T(m,22,"2",24,'text-anchor="middle"')}
   else if(it.t==="p")o=L(x+18,74,x+38,40,6);
   else if(it.t==="n")o=T(x+10,68,"N.C.",32);
-  rows[r].svg+=o;
+  rows[r].svg+=it.t==="bar"?`<g class="bar">${o}</g>`:o;
  });
  return rows;
 }
@@ -121,13 +175,13 @@ function draw(){
  $("key").replaceChildren(...SH.map((_,i)=>{const p=(pc(m[1])+i)%12,f=(m[2]?[2,7,0,5,10,3]:[5,10,3,8,1]).includes(p);
   return new Option(acc((f?FL:SH)[p])+(m[2]?"m":"")+(i?" ("+(i>6?i-12:"+"+i)+")":" (Original)"),i)}));
  $("key").value=shift;
- const rows=rowsOf();
+ tall=false;CW=59.5;let rows=rowsOf();
  $("title").innerHTML=`<span>${esc(song.style)}</span><h1>${esc(song.title)}</h1><span>${esc(song.composer)}</span>`;
  const svg=(r,i)=>`<svg id="r${i}" viewBox="0 -6 1000 ${H+6}" style="margin-top:${r.gap*6}px">${r.svg}</svg>`;
  $("road").replaceChildren();
- rows.forEach((r,i)=>(r.sect||[]).forEach(s=>{const b=document.createElement("button");b.textContent=s;b.style.background=COL[s]||"#555";b.onclick=()=>$("r"+i).scrollIntoView({behavior:"smooth"});$("road").append(b)}));
+ rows.forEach((r,i)=>(r.sect||[]).forEach(s=>{const b=document.createElement("button");b.textContent=s;b.onclick=()=>$("r"+i).scrollIntoView({behavior:"smooth"});$("road").append(b)}));
  // pick one or two columns, whichever gives larger chords
- const box=$("chart"),aw=innerWidth-20,ah=Math.max(300,innerHeight-box.getBoundingClientRect().top-scrollY-8);
+ const box=$("chart"),aw=innerWidth-20,ah=Math.max(150,innerHeight-box.getBoundingClientRect().top-scrollY-10);
  const height=a=>a.reduce((s,r)=>s+(H+6)/1000+r.gap*.006,0);
  let cols=[rows],w=Math.min(aw,ah/height(rows));
  if(!big&&rows.length>5){
@@ -137,39 +191,224 @@ function draw(){
   if(w2>w){cols=two;w=w2}
  }
  if(big)w=Math.min(aw,1300);
+ $("smode").textContent=$("mode").textContent;
+ $("road").hidden=!big;
+ if(big&&document.body.classList.contains("stage")){
+  const rowPx=(ah-rows.reduce((a,r)=>a+r.gap*6,0))/rows.length,s=Math.min(rowPx/122,aw/1000),extra=Math.max(0,rowPx-122*s);
+  tall=true;rows=rowsOf();tall=false;
+  $("road").hidden=true;
+  box.innerHTML=`<div class="col" style="width:${1000*s}px">${rows.map(r=>`<svg viewBox="0 -6 1000 122" style="margin-top:${r.gap*6+extra/2}px;margin-bottom:${extra/2}px">${r.svg}</svg>`).join("")}</div>`;
+  squeeze();document.title=song.title;save();return;
+ }
+ box.style.setProperty("--pw",`min(100%, ${Math.floor(250/height(rows))}mm)`);
  let n=0;box.innerHTML=cols.map(c=>`<div class="col" style="width:${w}px">${c.map(r=>svg(r,n++)).join("")}</div>`).join("");
- $q(".ch").forEach(e=>{const len=e.getBBox().width,room=+e.dataset.room,x=+e.dataset.x;
-  if(len>room)e.setAttribute("transform",`translate(${x} 0) scale(${room/len} 1) translate(${-x} 0)`)});
+ squeeze();
  document.title=song.title;save();
 }
-const save=()=>{try{localStorage.setItem("irv",JSON.stringify({u:$("url").value,s:shift,i:$("songs").selectedIndex,d:document.body.className}))}catch(e){}};
+const squeeze=()=>$q("#chart .ch").forEach(e=>{const len=e.getBBox().width,room=+e.dataset.room,x=+e.dataset.x;if(len>room)e.setAttribute("transform",`translate(${x} 0) scale(${room/len} 1) translate(${-x} 0)`)});
+const save=()=>{try{localStorage.setItem("irv",JSON.stringify({u:$("url").value,s:shift,i:$("songs").selectedIndex,d:document.body.classList.contains("dark")?"dark":""}))}catch(e){}};
 function pick(i,s=0){song=list[i];shift=s;$("songs").selectedIndex=i;draw()}
 function load(i=0,s=0){
  $("msg").textContent="";
- try{const l=songs($("url").value);if(!l.length)throw Error("Im Link wurde kein Song gefunden.");
+ try{const l=songs($("url").value);if(!l.length)throw Error(t("Im Link wurde kein Song gefunden.","No song found in the link."));
   list=l;$("songs").replaceChildren(...l.map((x,k)=>new Option(x.title,k)));$("songs").hidden=l.length<2;$("input").hidden=true;pick(l[i]?i:0,s)}
  catch(e){$("input").hidden=false;$("msg").textContent=e.message}
 }
 const trans=d=>{if(song){shift=(shift+d+12)%12;draw()}};
 $("go").onclick=()=>load();
-$("edit").onclick=()=>{$("input").hidden=!$("input").hidden;song&&draw()};
 $("songs").onchange=e=>pick(+e.target.value);
 $("key").onchange=e=>{shift=+e.target.value;draw()};
 $("up").onclick=()=>trans(1);$("down").onclick=()=>trans(-1);
-$("mode").onclick=()=>{big=!big;$("mode").textContent=big?"Ganze Seite":"Groß";song&&draw()};
-$("dark").onclick=()=>{document.body.classList.toggle("dark");save()};
+$("mode").onclick=()=>{big=!big;document.body.classList.toggle("big",big);$("mode").textContent=big?t("Ganze Seite","Full page"):t("Groß","Large");song&&draw()};
+$("dark").onclick=()=>{document.body.classList.toggle("dark");darkLabel();save()};
+const darkLabel=()=>$("dark").textContent=document.body.classList.contains("dark")?t("Hell","Light"):t("Dunkel","Dark");
 const page=d=>scrollBy({top:d*innerHeight*.7,behavior:"smooth"});
 $("chart").onclick=e=>{if(big)page(e.clientY>innerHeight/2?1:-1)};
-addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")return;
+addEventListener("keydown",e=>{if(!$("editor").hidden||e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")return;
  const d=["PageDown","ArrowDown","ArrowRight"].includes(e.key)?1:["PageUp","ArrowUp","ArrowLeft"].includes(e.key)?-1:0;
  if(d){e.preventDefault();page(d)}});
 const awake=()=>navigator.wakeLock?.request("screen").catch(()=>{});
 document.addEventListener("pointerdown",awake,{once:true});
 document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"&&awake());
-$("full").onclick=()=>{const d=document,e=d.documentElement;
- if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else(e.requestFullscreen||e.webkitRequestFullscreen)?.call(e)};
-$("pdf").onclick=()=>song&&print();
-addEventListener("resize",()=>song&&draw());
-let st={};try{st=JSON.parse(localStorage.getItem("irv"))||{}}catch(e){}
-$("url").value=st.u||DEMO;document.body.className=st.d||"";load(st.i||0,st.s||0);
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function stage(on){
+ document.body.classList.toggle("stage",on);
+ if(on)scrollTo(0,0);
+ song&&draw();setTimeout(()=>song&&draw(),400);
+}
+$("full").onclick=()=>{if(!song)return;const e=document.documentElement;stage(true);(e.requestFullscreen||e.webkitRequestFullscreen)?.call(e)?.catch?.(()=>{})};
+$("smode").onclick=e=>{e.stopPropagation();$("mode").onclick();scrollTo(0,0)};
+$("exit").onclick=()=>{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);stage(false)};
+for(const n of["fullscreenchange","webkitfullscreenchange"])document.addEventListener(n,()=>stage(!!fsEl()));
+async function makePdf(){
+ const dark=document.body.classList.contains("dark"),bg=dark?"#121212":"#ffffff",ink=dark?"#e8e8e8":"#111111",rule=dark?"#7b828b":"#868d96";
+ const W=1654,Hp=2339,M=90,top=210,was=big;big=false;const rows=rowsOf();big=was;
+ const total=rows.reduce((a,r)=>a+122+r.gap*6,0),k=Math.min((W-2*M)/1000,(Hp-top-M)/total);
+ let y=6,body="";for(const r of rows){y+=r.gap*6;body+=`<g transform="translate(0 ${y})">${r.svg}</g>`;y+=122}
+ const key=acc((flats?FL:SH)[(pc((song.key||"C").match(/^[A-G][#b]?/)?.[0]||"C")+shift)%12])+((song.key||"").includes("-")?"m":"");
+ const box=document.createElement("div");box.style.cssText="position:fixed;left:-9999px;top:0";
+ box.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Hp}" viewBox="0 0 ${W} ${Hp}" font-family="'Avenir Next Condensed','Roboto Condensed','Arial Narrow',sans-serif" font-weight="700" fill="${ink}" style="color:${ink}"><style>.bar path{stroke:${rule}}.bar circle{fill:${rule}}</style><rect width="${W}" height="${Hp}" fill="${bg}"/>`+
+  T(W/2,110,song.title,64,'text-anchor="middle"')+T(M,175,(song.style||"")+" · "+key,32)+T(W-M,175,song.composer||"",32,'text-anchor="end"')+
+  `<g transform="translate(${(W-1000*k)/2} ${top}) scale(${k})">${body}</g></svg>`;
+ document.body.append(box);
+ box.querySelectorAll(".ch").forEach(e=>{const len=e.getBBox().width,room=+e.dataset.room,x=+e.dataset.x;if(len>room)e.setAttribute("transform",`translate(${x} 0) scale(${room/len} 1) translate(${-x} 0)`)});
+ const xml=new XMLSerializer().serializeToString(box.firstChild).replace(/var\(--bg\)/g,bg).replace(/var\(--ink\)/g,ink);box.remove();
+ const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml);await img.decode();
+ const cv=document.createElement("canvas");cv.width=W;cv.height=Hp;cv.getContext("2d").drawImage(img,0,0);
+ const jpg=Uint8Array.from(atob(cv.toDataURL("image/jpeg",.94).split(",")[1]),c=>c.charCodeAt(0));
+ const parts=[],at=[];let n=0;const add=x=>{const b=typeof x==="string"?new TextEncoder().encode(x):x;parts.push(b);n+=b.length};
+ const obj=(i,head,stream)=>{at[i]=n;add(`${i} 0 obj\n${head}\n`);if(stream){add("stream\n");add(stream);add("\nendstream\n")}add("endobj\n")};
+ const paint="q 595 0 0 842 0 0 cm /I Do Q";
+ add("%PDF-1.4\n");
+ obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,"<</Type/Pages/Kids[3 0 R]/Count 1>>");
+ obj(3,"<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>");
+ obj(4,`<</Type/XObject/Subtype/Image/Width ${W}/Height ${Hp}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>`,jpg);
+ obj(5,`<</Length ${paint.length}>>`,paint);
+ const xref=n;add("xref\n0 6\n0000000000 65535 f \n"+at.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF`);
+ return new Blob(parts,{type:"application/pdf"});
+}
+$("pdf").onclick=async()=>{if(!song)return;try{const a=document.createElement("a");a.href=URL.createObjectURL(await makePdf());
+ a.download=(song.title.replace(/[^\p{L}\p{N} _-]/gu,"")||"chart")+".pdf";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+ catch(e){alert(t("Das PDF konnte nicht erstellt werden.","The PDF could not be created."))}};
+let wasBig=false;addEventListener("beforeprint",()=>{wasBig=big;if(big){big=false;draw()}});addEventListener("afterprint",()=>{if(wasBig){big=true;draw()}});
+addEventListener("resize",()=>song&&!$("viewer").hidden&&draw());
+function view(v){for(const[id,s]of[["help","start"],["edit","viewer"],["make","editor"]])$(id).toggleAttribute("aria-current",s===v);for(const s of["start","viewer","editor"])$(s).hidden=s!==v;$("vc").hidden=v!=="viewer";scrollTo(0,0)}
+const opts=(id,a)=>$(id).replaceChildren(...a.map(x=>new Option(x[1],x[0])));
+opts("eK","C Db D Eb E F Gb G Ab A Bb B A- Bb- B- C- C#- D- Eb- E- F- F#- G- G#-".split(" ").map(k=>[k,acc(k).replace("-","m")]));
+let draft={parts:null,book:true,data:""};
+const QUALS="5 2 add9 + o h sus ^ - ^7 -7 7 7sus h7 o7 ^9 ^13 6 69 ^7#11 ^9#11 ^7#5 -6 -69 -^7 -^9 -9 -11 -7b5 h9 -b6 -#5 9 7b9 7#9 7#11 7b5 7#5 9#11 9b5 9#5 7b13 7#9#5 7#9b5 7#9#11 7b9#11 7b9b5 7b9#5 7b9#9 7b9b13 7alt 13 13#11 13b9 13#9 7b9sus 7susadd3 9sus 13sus 7b13sus 11 min13 min^11 min^13 maj13#11 maj7b5 maj7#9 min7b6 min9b6 maj(add4) min(add4) 7(add13)".split(" ");
+const pretty=q=>acc(q.replace(/\^/g,"△").replace(/-/g,"−").replace(/h/,"ø").replace(/o/,"°"));
+const toks=()=>$("src").value.match(/T\d\d|\*\w|N\d|<[^>]*>|\((?:[^()]|\([^()]*\))*\)|[A-GW][#b]?(?:sus|add|alt|min|maj|\(add\d+\)|[\^\-+ohd#b0-9])*(?:\/[A-G][#b]?)?|[\s\S]/g)||[];
+const isChord=x=>/^[A-GW]/.test(x||""),isCell=x=>isChord(x)||/^[ xrpn]$/.test(x||"");
+let cur=0,act=-1,mode="",tab=0,step=2,hist=[];
+const cellsBefore=(a,i)=>a.slice(0,i).filter(isCell).length;
+function put(a){const v=a.join("");if(v!==$("src").value){hist.push($("src").value);$("src").value=v}preview();keys();
+ $("prev").children[Math.floor(cellsBefore(a,cur)/16)]?.scrollIntoView({block:"nearest"})}
+function nextCell(a,i){while(i<a.length&&!isCell(a[i]))i++;return i}
+function advance(a,i,n){i++;for(let k=1;k<n;k++){const j=nextCell(a,i);if(a[j]!==" ")break;i=j+1}return nextCell(a,i)}
+// place a cell symbol at the cursor: empty cells are filled, so the grid stays aligned
+function place(v,n){const a=toks();cur=nextCell(a,cur);if(cur===a.length&&["Z","]","}"].includes(a.at(-1)))cur--;const at=cur;a.splice(at,a[at]===" "||isCell(a[at])?1:0,v);act=isChord(v)?at:-1;cur=advance(a,at,n);put(a)}
+function insert(v){const a=toks();a.splice(cur,0,v);cur++;act=-1;put(a)}
+function change(fn){const a=toks(),m=act>=0&&a[act]?.match(CHORD);if(!m)return;const[,r,ac,q,b=""]=m;const o=fn({r,ac,q,b});a[act]=o.r+o.ac+o.q+o.b;put(a)}
+function rootKey(r){
+ if(mode==="bass")change(c=>({...c,b:"/"+r}));
+ else if(mode==="alt"&&act>=0){const a=toks();a.splice(act+1,a[act+1]?.startsWith("(")?1:0,"("+r+")");if(cur>act)cur=nextCell(a,act+2);put(a)}
+ else place(r,step);
+ if(mode){mode="";keys()}
+}
+const accKey=s=>change(c=>c.b?{...c,b:c.b.slice(0,2)+(c.b[2]===s?"":s)}:{...c,ac:c.ac===s?"":s});
+function erase(){const a=toks();
+ if(act>=0&&isChord(a[act])){if(a[act+1]?.startsWith("("))a.splice(act+1,1);a[act]=" ";cur=act}
+ else if(cur){const x=a[cur-1];cur--;if(isCell(x))a[cur]=" ";else a.splice(cur,1)}
+ act=-1;put(a)}
+function move(d){const a=toks();let i=cur;do i+=d;while(i>0&&i<a.length&&!isCell(a[i]));cur=Math.max(0,Math.min(a.length,i));act=isChord(a[cur])?cur:-1;preview();keys()}
+function addLine(){const a=toks(),end=["Z","]","}"].includes(a.at(-1))?a.pop():"";a.push(..."|    |    |    |    ",end);put(a)}
+function keys(){
+ const kb=$("kb");kb.replaceChildren();
+ let line;const row=(de,en)=>{line=document.createElement("div");if(de)line.dataset.l=t(de,en);kb.append(line)};
+ const key=(label,fn,cls="")=>{const b=document.createElement("button");b.textContent=label;b.className=cls;b.onclick=fn;line.append(b);return b};
+ row();[t("Akkorde","Chords"),t("Takte & Teile","Bars & sections"),t("Zeichen & Text","Symbols & text")].forEach((n,i)=>key(n,()=>{tab=i;keys()},i===tab?"on":""));
+ if(tab===0){
+  row("1 · Grundton","1 · Root");for(const r of"CDEFGAB")key(r,()=>rootKey(r),"root");key("♯",()=>accKey("#"),"root");key("♭",()=>accKey("b"),"root");
+  row("2 · Akkordtyp","2 · Chord type");for(const q of["","-","7","^7","-7","sus","7sus","h7","o7","6","9","13"])key(q?pretty(q):t("Dur","maj"),()=>change(c=>({...c,q:/^(7|9|13)$/.test(q)&&/^(-|\^|h|o)$/.test(c.q)&&!(c.q==="o"&&q!=="7")&&!(c.q==="h"&&q==="13")?c.q+q:q})));
+  row("Extras","Extras");const s=document.createElement("select");s.append(new Option(t("alle Typen …","all types …"),""),...QUALS.map(q=>new Option(pretty(q),q)));s.onchange=()=>change(c=>({...c,q:s.value}));line.append(s);
+  key("/ Bass",()=>{mode=mode==="bass"?"":"bass";keys()},mode==="bass"?"on":"");
+  key(t("Alternativ","Alternate"),()=>{mode=mode==="alt"?"":"alt";keys()},mode==="alt"?"on":"");
+  key("N.C.",()=>place("n",step));key("٪",()=>place("x",4));key("٪ 2",()=>place("r",8));key("/ "+t("Schlag","beat"),()=>place("p",1));
+  row("Cursor springt nach der Eingabe","Cursor moves after input");for(const[n,l]of[[1,t("Sprung: 1 Zelle","Step: 1 cell")],[2,t("halber Takt","half bar")],[4,t("ganzer Takt","full bar")]])key(l,()=>{step=n;keys()},step===n?"on":"");
+ }else if(tab===1){
+  row("Taktstriche","Bar lines");for(const[v,n]of[["|","|"],["[","‖ ["],["]","] ‖"],["{","‖:"],["}",":‖"],["Z",t("Schluss","Final")]])key(n,()=>insert(v));
+  row("Teile","Sections");for(const[v,n]of[["*i","Intro"],["*V","Verse"],["*A","A"],["*B","B"],["*C","C"],["*D","D"]])key(n,()=>insert(v));
+  row("Klammern, Taktart, Zeilen","Endings, time, lines");for(const[v,n]of[["N1","1."],["N2","2."],["N3","3."],["N0","┌"]])key(n,()=>insert(v));
+  const s=document.createElement("select");s.append(new Option(t("Taktart …","Time …"),""),..."44 34 24 54 64 74 22 32 58 68 78 98 12".split(" ").map(v=>new Option(v==="12"?"12/8":v[0]+"/"+v[1],"T"+v)));s.onchange=()=>s.value&&insert(s.value);line.append(s);
+  key(t("+ Zeile","+ Line"),addLine);
+ }else{
+  row("Zeichen","Symbols");for(const[v,n]of[["S","Segno"],["Q","Coda"],["f",t("Fermate","Fermata")],["Y",t("Abstand","Spacing")],["s",t("schmal","Narrow")],["l",t("normal","Normal")],[",",t("Trenner","Separator")]])key(n,()=>insert(v));
+  row("Textbausteine","Text snippets");for(const v of["D.C. al Coda","D.C. al Fine","D.S. al Coda","D.S. al Fine","Fine","3x"])key(v,()=>insert("<"+v+">"));
+  const i=document.createElement("input");i.placeholder=t("Eigener Text","Your text");i.style.cssText="flex:3;font:inherit;min-height:44px";row();line.append(i);
+  key(t("Einfügen","Insert"),()=>{const v=i.value.replace(/[<>="]/g,"");if(v)insert("<"+v+">")});
+ }
+ row("Bewegen und Bearbeiten","Move and edit");key("◀",()=>move(-1));key("▶",()=>move(1));key(t("Leerzelle","Space"),()=>insert(" "));key("⌫ "+t("Löschen","Delete"),erase,"del");
+ key(t("Zelle raus","Remove cell"),()=>{const a=toks();a.splice(cur,1);act=-1;put(a)});
+ key("↶ "+t("Zurück","Undo"),()=>{if(hist.length){$("src").value=hist.pop();act=-1;preview();keys()}});
+}
+$("prev").onclick=e=>{const s=e.target.closest("svg");if(!s)return;const r=s.getBoundingClientRect(),col=Math.max(0,Math.min(15,Math.floor(((e.clientX-r.left)/r.width*1000-46)/59.5))),goal=[...$("prev").children].indexOf(s)*16+col;
+ const a=toks();let i=nextCell(a,0),n=0;while(i<a.length&&n<goal){i=nextCell(a,i+1);n++}
+ while(n<goal){a.push(" ");i=a.length;n++}if(i>=a.length){i=a.length;a.push(" ")}
+ cur=i;act=isChord(a[i])?i:-1;mode="";put(a)};
+addEventListener("keydown",e=>{if($("editor").hidden||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;
+ const k=e.key;if(/^[a-g]$/i.test(k))rootKey(k.toUpperCase());else if(k==="#")accKey("#");else if(k==="Backspace")erase();else if(k==="ArrowLeft")move(-1);else if(k==="ArrowRight")move(1);else return;e.preventDefault()});
+const current=()=>({...draft,title:$("eT").value.replace(/=/g,"-")||t("Ohne Titel","Untitled"),composer:$("eC").value.replace(/=/g,"-"),style:$("eS").value.replace(/=/g,"-"),key:$("eK").value,data:$("src").value.replace(/[\n=]/g,"")});
+function preview(){
+ const old=[song,shift];song=current();shift=0;
+ const rows=rowsOf(),n=parse(song.data).cells;[song,shift]=old;
+ const at=cellsBefore(toks(),cur);while(rows.length<=Math.floor(at/16))rows.push({svg:"",gap:0});
+ $("prev").innerHTML=rows.map((r,i)=>`<svg viewBox="0 -6 1000 122" style="margin-top:${r.gap*6}px"><rect x="0" y="0" width="1000" height="110" fill="transparent"/>${i===Math.floor(at/16)?`<rect x="${X(at%16)}" y="22" width="59.5" height="70" rx="6" style="fill:#3b8ef0;opacity:.35"/>`:""}${r.svg}</svg>`).join("");
+ $("prev").querySelectorAll(".ch").forEach(e=>{const w=e.getBBox().width,room=+e.dataset.room,x=+e.dataset.x;if(w>room)e.setAttribute("transform",`translate(${x} 0) scale(${room/w} 1) translate(${-x} 0)`)});
+ $("info").textContent=t(`Zelle antippen und lostippen. ${Math.ceil(n/16)} von höchstens 12 Zeilen.`,`Tap a cell and start typing. ${Math.ceil(n/16)} of at most 12 lines.`);
+ try{localStorage.setItem("irvDraft",JSON.stringify(current()))}catch(e){}
+}
+function fill(s){
+ draft=s;$("eT").value=s.title||"";$("eC").value=s.composer||"";$("eS").value=s.style||"";
+ if(s.key&&![...$("eK").options].some(o=>o.value===s.key))$("eK").add(new Option(s.key,s.key));
+ $("eK").value=s.key||"C";$("src").value=s.data;hist=[];act=-1;cur=nextCell(toks(),0);
+}
+const blank=()=>({parts:null,book:true,title:"",composer:"",style:"",key:"C",data:"*A[T44    |    |    |    |    |    |    |    Z"});
+function openEditor(s){view("editor");if(s)fill(s);preview();keys()}
+// New charts use the documented irealbook:// format. Imported irealb:// songs keep their extra fields (tempo, style, repeats).
+function link(s){
+ if(s.book||!s.parts)return"irealbook://"+encodeURIComponent([s.title,s.composer,s.style,s.key,"n",s.data].join("="));
+ const p=[...s.parts];p[0]=s.title;p[1]=s.composer;p[3]=s.style;p[4]=s.key;
+ const raw=s.data.replace(/ {3}/g,"XyQ").replace(/ \|/g,"LZ").replace(/\| x/g,"Kcl");
+ p[s.i]=PRE+scramble(raw);return"irealb://"+encodeURIComponent(p.join("="));
+}
+$("save").onclick=()=>{const s=current(),a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([`<!doctype html><meta charset="utf-8"><a href="${link(s)}">${esc(s.title)}</a>`],{type:"text/html"}));
+ a.download=(s.title.replace(/[^\p{L}\p{N} _-]/gu,"")||"chart")+".html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$("show").onclick=()=>{$("url").value=link(current());view("viewer");load()};
+$("new").onclick=()=>{if($("new").dataset.sure){delete $("new").dataset.sure;$("new").textContent=t("Neu","New");fill(blank());preview()}else{$("new").dataset.sure=1;$("new").textContent=t("Entwurf verwerfen?","Discard draft?")}};
+for(const id of["src","eT","eC","eS","eK"])$(id).oninput=preview;
+const openViewer=()=>{view("viewer");song?draw():$("input").hidden=false};
+$("help").onclick=()=>{last={u:$("url").value,i:$("songs").selectedIndex,s:shift};$("url0").value="";view("start")};
+let last={};
+const start=(link,i=0,s=0)=>{$("url").value=link;view("viewer");load(i,s)};
+$("s1").onclick=()=>{const v=$("url0").value.trim();if(!v){$("url0").focus();return}const same=v===last.u;start(v,same?last.i:0,same?last.s:0)};
+$("demo").onclick=()=>start("irealb://Sara%20Smile%3DHall%20and%20Oates%3D%3DR'n'B%3DD-%3D%3D1r34LbKcu7C%7CQyXT44D-A*%2CS%5B%5D%20QyX%7CrQy%7CXo%23Cs%20%207-GZL-A%20%2ClD-7%2Ci*%2C%5BC%20bBZb%5E7XyG%7CQyX7%5EbB%7CQyXCQ%7CyX7-DZLA%20A/G%7CQ/A%20ALB%7CQyX-GZL77%20D-7D%7BQyXnZLn%207-GZ-LD%2096bEZLC%20bBZL-7%20A-o%23CZLyX%3Een%20%7D%7C%2C*%20.S.D%3C%7CrQyX%7Co%23sC%20%207-GZL-A%20-D%2CBal%20Fi11C%207B%7CQyX*C%2ClB7-Dl%3EoloS%3C%2CD*%2C7%5Bo%23Cs%2CbB%20FZLC%20bXyQ%7CC%2C%5B%5D%20Qo%23CZLQ%7CG/ALA%20A/G%7CQyX7%5EbBQ%7CyXC%7CQyX7-DZLA%20ZBb%20CyX7%5Eb11C%207LZBb%20-A%207-D%7BQyXnZLn7%20-GZL-D%2096bEZLC7LZG-7-D%207%20%7D%3CRepeat%20D%20section%20for%20Solos%3E%20%3D%3D85%3D1");
+$("edit").onclick=()=>{if($("viewer").hidden){openViewer();$("input").hidden=false}else $("input").hidden=!$("input").hidden;song&&draw()};
+$("make").onclick=()=>openEditor(!$("viewer").hidden&&song?{...song}:null);
+$("s2").onclick=()=>openEditor(blank());
+$("file").onchange=async e=>{const f=e.target.files[0];if(f){$("url").value=await f.text();load()}e.target.value=""};
+const UI={lT:["Titel","Title"],lC:["Komponist","Composer"],lS:["Stil","Style"],lK:["Tonart","Key"],help:["Hilfe","Help"],edit:["Öffnen","Open"],make:["Editor","Editor"],dark:["Dunkel","Dark"],full:["Vollbild","Full screen"],go:["Chart anzeigen","Show chart"],new:["Neu","New"],save:["Datei speichern","Save file"],show:["Im Viewer zeigen","Show in viewer"],s1:["Starten","Start"],demo:["Demo-Chart laden","Load demo chart"],s2:["Neues Chart schreiben","Write a new chart"]};
+const PH={url:["irealb://… hier einfügen","paste irealb://… here"],url0:["Deinen iReal-Link hier einfügen","Paste your iReal link here"],eT:["Titel","Title"],eC:["Nachname Vorname","Last name First name"],eS:["Stil","Style"]};
+const ARIA={songs:["Song","Song"],down:["Halbton tiefer","Semitone down"],up:["Halbton höher","Semitone up"],key:["Tonart","Key"],url:["iReal-URL","iReal URL"],file:["Datei öffnen","Open file"],eK:["Tonart","Key"],src:["Akkordfolge","Chord progression"]};
+const START=[...$("start").querySelectorAll("h1,h2,ul")].map(e=>[e,e.innerHTML]);
+const EN=["Welcome",`<li><b>Open:</b> paste an iReal link above and tap “Start”. Later, “Open” also lets you pick a saved .html file.</li>
+<li><b>Key:</b> transpose with − / + or the menu.</li>
+<li><b>View:</b> “Large” uses the full width (tap to turn pages, a pedal works too), “Dark” for the stage, “Full screen”.</li>
+<li><b>Sections:</b> in the “Large” view the buttons jump to a section.</li>
+<li><b>Write:</b> “Editor” opens the song on screen, “New” starts an empty chart. Tap a cell in the chart, then pick root and type on the keyboard. The cursor moves on by itself.</li>
+<li><b>Save:</b> “Save file” in the editor creates an .html file that iReal Pro can import too. “PDF” saves the chart as a PDF file.</li>`,"Where to find charts",`<li>Open the <a href="https://forums.irealpro.com" target="_blank" rel="noopener">iReal Pro forum</a> and search for the song title. Downloading needs no account.</li>
+<li>Press and hold the song link in the post (on a computer: right-click) and choose “Copy link”. A short tap would open iReal Pro.</li>
+<li>Paste the link above and tap “Start”. Playlists work too.</li>
+<li>Your own songs from iReal Pro: Share → export chord chart → iReal Pro format, mail it to yourself and copy the link.</li>
+<li>This viewer cannot open MusicXML files.</li>`];
+function setLang(){
+ document.documentElement.lang=lang;$("lang").textContent=t("English","Deutsch");
+ for(const[id,v]of Object.entries(UI))$(id).textContent=t(...v);
+ for(const[id,v]of Object.entries(PH))$(id).placeholder=t(...v);
+ for(const[id,v]of Object.entries(ARIA))$(id).setAttribute("aria-label",t(...v));
+ $("mode").textContent=big?t("Ganze Seite","Full page"):t("Groß","Large");
+ START.forEach(([e,de],i)=>e.innerHTML=t(de,EN[i]));
+ darkLabel();
+ document.body.classList.toggle("big",big);
+ $("rawL").textContent=t("Als Text bearbeiten","Edit as text");keys();
+ $("msg").textContent="";
+ if(!$("editor").hidden)preview();
+ if(!$("viewer").hidden&&song)draw();
+}
+$("lang").onclick=()=>{lang=t("en","de");try{localStorage.setItem("irvLang",lang)}catch(e){}setLang()};
+let st={},d0;try{st=JSON.parse(localStorage.getItem("irv"))||{};d0=JSON.parse(localStorage.getItem("irvDraft"))}catch(e){}
+fill(d0||blank());document.body.className=st.d||"";
+last=st;view("start");
+setLang();
 </script></body></html>
