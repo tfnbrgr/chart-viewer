@@ -1,6 +1,7 @@
 # Chart Viewer
 
 A private, non-commercial tool for viewing, transposing and printing your own chord charts from `irealb://` links.
+In the viewer, choose sharp or flat enharmonic spelling for transposed chords with the ♯/♭ control.
 
 ## Not an official product
 This project is not affiliated with, endorsed by or reviewed by iReal Pro or its makers. "iReal Pro" is the name or trademark of its respective owner and is used here only to describe compatibility.

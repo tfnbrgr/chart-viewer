@@ -46,6 +46,7 @@ header #settings{display:flex;align-items:center;gap:4px;margin-left:auto;flex:n
 #edit[aria-expanded=true]{background:var(--soft);font-weight:700}
 #file{display:none}#fileL{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--soft);cursor:pointer}
 @media(max-width:500px){#kb button{min-width:28px!important}#trans{margin-right:0}#trans button{min-width:34px}#trans::before{content:none}#trans select{font-size:13px;padding:0 2px}header button{min-width:44px!important;padding:4px 2px}#primaryNav{gap:2px}}
+#trans #spelling{min-width:38px;padding:0 4px;font-size:19px!important}
 @media(max-width:500px){#editor>.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}#editor>.row>button{width:100%;min-width:0}#editor>.row>.tg{grid-column:1/-1;justify-content:flex-end;margin-left:0;margin-top:2px}}
 #newh{justify-content:center}
 
@@ -144,12 +145,12 @@ header #settings{display:flex;align-items:center;gap:4px;margin-left:auto;flex:n
 }
 </style></head><body>
 <header><nav id="primaryNav" aria-label="Hauptnavigation"><button id="libraryBtn"></button><button id="help">Start</button><button id="viewerTab">Viewer</button><button id="make">Editor</button></nav><span id="settings"><button id="lang">English</button><button id="dark">Dunkel</button></span><span id="vc" hidden><button id="edit" aria-expanded="false"></button><select id="songs" aria-label="Song" hidden></select><button id="listBtn" hidden></button>
-<span id="trans"><button id="down" aria-label="Halbton tiefer">−</button><select id="key" aria-label="Tonart"></select><button id="up" aria-label="Halbton höher">+</button></span>
+<span id="trans"><button id="down" aria-label="Halbton tiefer">−</button><select id="key" aria-label="Tonart"></select><button id="spelling" aria-label="♭-Schreibweise verwenden" aria-pressed="false">♯</button><button id="up" aria-label="Halbton höher">+</button></span>
 <button id="mode">Groß</button><button id="full">Vollbild</button><button id="nns" aria-pressed="false">1-4-5</button><button id="exp"></button><button id="pdf">PDF</button></span></header>
 <section id="start" class="page"><h1>Willkommen</h1><p id="welcomeIntro"></p><textarea id="url0" aria-label="iReal-URL" placeholder="irealb://…"></textarea>
 <div class="row"><button id="s1"></button><button id="demo"></button><button id="s2"></button></div><div class="card"><b id="ioT"></b><span id="ioD"></span><label class="btn" id="fileS" for="file" tabindex="0"></label></div><details id="moreHelp"><summary id="moreHelpLabel"></summary><ul>
 <li><b>Öffnen:</b> iReal-Link oben einfügen und „Chart anzeigen“ tippen. Mit „Datei öffnen …“ kannst du eine gespeicherte Datei wählen.</li>
-<li><b>Tonart:</b> mit − / + oder der Auswahl transponieren.</li>
+<li><b>Tonart:</b> mit − / + oder der Auswahl transponieren. ♯/♭ schaltet zwischen Kreuz- und ♭-Schreibweise um.</li>
 <li><b>Ansicht:</b> „Groß“ zeigt eine Spalte mit größerer Schrift auf Seitenhöhe, „1-4-5“ das Nashville-Zahlensystem, „Dunkel“ für die Bühne, „Vollbild“.</li>
 <li><b>Songlisten:</b> Playlist-Link einfügen, über „Songliste“ suchen und wechseln. Die Suche filtert nur die Anzeige. Songs markieren und ausgewählte oder alle in eine Chartliste speichern.</li>
 <li><b>Schreiben:</b> „Editor“ öffnet das gezeigte Chart. Bei „Neues Chart erstellen“ zuerst Titel und Tonart eingeben. Im Modus „Einfach“ eine Zelle antippen und Grundton sowie Akkordtyp wählen; „Erweitert“ zeigt weitere Zeichen und Takte.</li>
@@ -241,7 +242,7 @@ const L=(a,b,c,d,w=2)=>`<path d="M${a} ${b}L${c} ${d}" stroke="currentColor" str
 const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.5"/>`;
 const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const SH="C C# D D# E F F# G G# A A# B".split(" "),FL="C Db D Eb E F Gb G Ab A Bb B".split(" ");
-let list=[],selectedListSongs=new Set(),song,shift=0,big=false,flats=false,nns=false;
+let list=[],selectedListSongs=new Set(),song,shift=0,big=false,flats=false,nns=false,spelling="auto";
 const DEG="1 b2 2 b3 3 4 #4 5 b6 6 b7 7".split(" ");
 // numbers are relative to the major key; minor keys use the relative major (A minor: Am = 6-)
 const tonic=()=>{const m=(song.key||"C").match(/^([A-G][#b]?)(-?)/);return m?(pc(m[1])+(m[2]?3:0))%12:0};
@@ -300,8 +301,13 @@ function rowsOf(){
 function draw(){
  const key=song.key||"C",m=key.match(/^([A-G][#b]?)(-?)/)||[0,"C",""];
  const to=(pc(m[1])+shift)%12;
- flats=(m[2]?[2,7,0,5,10,3]:[5,10,3,8,1]).includes(to);
- $("key").replaceChildren(...SH.map((_,i)=>{const p=(pc(m[1])+i)%12,f=(m[2]?[2,7,0,5,10,3]:[5,10,3,8,1]).includes(p);
+ const flatKeys=m[2]?[2,7,0,5,10,3]:[5,10,3,8,1];
+ flats=spelling==="auto"?flatKeys.includes(to):spelling==="flat";
+ $("spelling").textContent=flats?"♭":"♯";
+ $("spelling").setAttribute("aria-label",t("♭-Schreibweise verwenden","Use flat spelling"));
+ $("spelling").setAttribute("aria-pressed",String(flats));
+ $("spelling").title=t("Enharmonische Schreibweise umschalten","Toggle enharmonic spelling");
+ $("key").replaceChildren(...SH.map((_,i)=>{const p=(pc(m[1])+i)%12,f=spelling==="flat"?[1,3,6,8,10].includes(p):spelling==="auto"&&flatKeys.includes(p);
   return new Option(acc((f?FL:SH)[p])+(m[2]?"m":"")+(i?" ("+(i>6?i-12:"+"+i)+")":" (Original)"),i)}));
  $("key").value=shift;
  tall=false;CW=59.5;let rows=rowsOf();
@@ -346,7 +352,7 @@ function squeeze(root=$("chart")){
   let end=0;b.forEach(o=>{o.to=Math.max(o.x,end);end=o.to+o.w+14});
   let lim=1000;for(const o of[...b].reverse()){o.to=Math.min(o.to,lim-o.w);lim=o.to-14;o.n.setAttribute("transform",`translate(${o.to-o.x} 0)`)}});
 }
-const save=()=>{try{localStorage.setItem("irv",JSON.stringify({u:$("url").value,s:shift,i:$("songs").selectedIndex,d:document.body.classList.contains("dark")?"dark":""}))}catch(e){}};
+const save=()=>{try{localStorage.setItem("irv",JSON.stringify({u:$("url").value,s:shift,i:$("songs").selectedIndex,d:document.body.classList.contains("dark")?"dark":"",spelling}))}catch(e){}};
 function updateListSelection(){
  $("listSelection").textContent=t("Ausgewählt: ","Selected: ")+selectedListSongs.size;
  $("selectAllSongs").textContent=selectedListSongs.size===list.length?t("Auswahl aufheben","Clear selection"):t("Alle Songs auswählen","Select all songs");
@@ -382,6 +388,7 @@ const trans=d=>{if(song){shift=(shift+d+12)%12;draw()}};
 $("go").onclick=()=>load();
 $("songs").onchange=e=>pick(+e.target.value);
 $("key").onchange=e=>{shift=+e.target.value;draw()};
+$("spelling").onclick=()=>{spelling=flats?"sharp":"flat";song&&draw()};
 $("up").onclick=()=>trans(1);$("down").onclick=()=>trans(-1);
 $("mode").onclick=()=>{big=!big;document.body.classList.toggle("big",big);$("mode").textContent=big?t("Ganze Seite","Full page"):t("Groß","Large");song&&draw()};
 $("dark").onclick=()=>{document.body.classList.toggle("dark");darkLabel();save()};
@@ -873,7 +880,7 @@ const PH={url:["irealb://… hier einfügen","paste irealb://… here"],url0:["D
 const ARIA={primaryNav:["Hauptnavigation","Main navigation"],songs:["Song","Song"],down:["Halbton tiefer","Semitone down"],up:["Halbton höher","Semitone up"],key:["Tonart","Key"],url:["iReal-URL","iReal URL"],file:["Datei öffnen","Open file"],eK:["Tonart","Key"],src:["Akkordfolge","Chord progression"],collectionSelect:["Chartliste","Chart list"],librarySearch:["Bibliothek durchsuchen","Search library"],librarySort:["Charts sortieren","Sort charts"],composerFilter:["Nach Komponist oder Künstler filtern","Filter by composer or artist"],styleFilter:["Nach Stil filtern","Filter by style"],favoritesOnly:["Nur Favoriten anzeigen","Show favorites only"],listCollection:["Chartliste zum Speichern","Chart list to save to"],editorCollection:["Chartliste zum Speichern","Save to chart list"]};
 const START=[...$("start").querySelectorAll("h1,h2,ul")].map(e=>[e,e.innerHTML]);
 const EN=["Welcome",`<li><b>Open:</b> paste an iReal link above and tap “Show chart”, or choose a saved file with “Open file …”.</li>
-<li><b>Key:</b> transpose with − / + or the menu.</li>
+<li><b>Key:</b> transpose with − / + or the menu. ♯/♭ switches between sharp and flat spelling.</li>
 <li><b>View:</b> “Large” shows one column with bigger chords at page height, “1-4-5” the Nashville number system, “Dark” for the stage, “Full screen”.</li>
 <li><b>Song lists:</b> search and switch with “Song list”. Search only filters what is shown; select songs or “Select all songs”, choose a chart list and save.</li>
 <li><b>Write:</b> “Editor” opens the current chart. For a new chart, enter its title and key first. In “Basic”, tap a cell and choose a root and chord type; “Advanced” has more symbols and bars.</li>
@@ -901,6 +908,7 @@ function setLang(){
 }
 $("lang").onclick=()=>{lang=t("en","de");try{localStorage.setItem("irvLang",lang)}catch(e){}setLang()};
 let st={},d0;try{st=JSON.parse(localStorage.getItem("irv"))||{};d0=JSON.parse(localStorage.getItem("irvDraft"))}catch(e){}
+if(st.spelling==="flat"||st.spelling==="sharp")spelling=st.spelling;
 fill(d0||blank());document.body.className=st.d||"";
 setLang();
 last=st;
