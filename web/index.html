@@ -482,6 +482,11 @@ let trn=0;
 const fit=()=>{if(!$("editor").hidden)$("editor").style.height=innerHeight-document.querySelector("header").offsetHeight-1+"px"};
 addEventListener("resize",fit);
 function openEditor(s){view("editor");$("editor").classList.remove("new-chart");fit();if(s){fill(s);trn=0}updateEditorTarget();preview();keys();$("eTr").textContent=t("Transponieren","Transpose")+(trn?" "+(trn>0?"+":"")+trn:"")}
+function openChartInViewer(s){
+ $("url").value=chartFile([s]);
+ view("viewer");
+ load();
+}
 function openNewChart(){
  editingLibraryChartId="";
  editingLibraryCollectionId="";
@@ -620,7 +625,7 @@ function renderLibrary(){
   sub.textContent=[entry.song.composer,entry.song.style].filter(Boolean).join(" · ");
   details.append(title,sub);
   const actions=document.createElement("div"),open=document.createElement("button"),remove=document.createElement("button");
-  open.textContent=t("Öffnen","Open");open.onclick=()=>{editingLibraryChartId=entry.id;editingLibraryCollectionId=collection.id;openEditor(entry.song)};
+  open.textContent=t("Öffnen","Open");open.onclick=()=>{editingLibraryChartId=entry.id;editingLibraryCollectionId=collection.id;openChartInViewer(entry.song)};
   remove.textContent=t("Löschen","Delete");remove.onclick=async()=>{if(!confirm(t("Dieses Chart aus der Liste löschen?","Delete this chart from the list?")))return;
    collection.charts=collection.charts.filter(c=>c.id!==entry.id);
    try{await writeDatabase(libraryData);renderLibrary();libraryStatus(t("Chart gelöscht.","Chart deleted."))}
