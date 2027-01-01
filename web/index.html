@@ -746,9 +746,5 @@ let st={},d0;try{st=JSON.parse(localStorage.getItem("irv"))||{};d0=JSON.parse(lo
 fill(d0||blank());document.body.className=st.d||"";
 setLang();
 last=st;
-if(st.u&&String(st.u).trim()){
- start(String(st.u),Number.isInteger(st.i)&&st.i>=0?st.i:0,Number.isInteger(st.s)?st.s:0);
-}else{
- view("start");
-}
+view("start");
 </script></body></html>
