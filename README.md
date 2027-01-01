@@ -20,5 +20,12 @@ The `irealb://` format is not publicly documented by its vendor. The viewer deco
 ## Use
 Free of charge, without ads and without any warranty. Use at your own risk.
 
+## Deploy to GitHub Pages
+The static site lives in `web/`; `web/index.html` is its entry point. The Pages workflow uploads this directory directly, so no Jekyll build or dependencies are needed.
+
+In the repository, open **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**, and save. Push to `main` (or run **Deploy to GitHub Pages** from the **Actions** tab) to publish. The site URL will be `https://tfnbrgr.github.io/chart-viewer/`.
+
+The repository must use the `main` branch in the workflow trigger above. If the default branch changes, update that trigger to match.
+
 ## Contact
 Rights holders with concerns can reach me at: **[add email]**. I will respond promptly and, if the concern is justified, take the affected content or the project offline.
