@@ -70,6 +70,17 @@ header button[aria-current]{background:var(--soft);font-weight:700}#vc{align-ite
 #saveLibrary{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%203h14v18l-7-4-7%204zM12%207v6M9%2010h6%22/%3E%3C/svg%3E")}
 #libraryBtn::before,#nns::before,#listBtn::before,#copy::before,#saveLibrary::before{content:"";display:inline-block;flex:none;width:21px;height:21px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 #libraryBtn,#nns,#listBtn,#copy,#saveLibrary{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+@media(min-width:760px){
+ #editor:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,38%);grid-template-rows:auto auto minmax(0,auto) auto minmax(0,1fr) auto;grid-template-areas:"toolbar toolbar" "target target" "meta meta" "info info" "preview keyboard" "inspect keyboard";gap:4px 12px;max-width:none;padding:6px 12px 10px}
+ #editor>*{flex:initial;min-width:0}
+ #editor>.row{grid-area:toolbar}
+ #editor>.editor-target{grid-area:target}
+ #editor>#meta{grid-area:meta;max-height:25vh}
+ #editor>#info{grid-area:info}
+ #editor>#prev{grid-area:preview;box-sizing:border-box;width:100%;min-height:0;margin:0}
+ #editor>#insp{grid-area:inspect;min-height:40px}
+ #editor>#kb{grid-area:keyboard;min-height:0;max-height:none;height:100%;margin:0;border:1px solid var(--line);border-radius:8px}
+}
 </style></head><body>
 <header><button id="lang">English</button><button id="help">Start</button><button id="edit">Öffnen</button><button id="make">Editor</button><button id="newh"></button><button id="libraryBtn"></button><span id="vc"><select id="songs" aria-label="Song" hidden></select><button id="listBtn" hidden></button>
 <span id="trans"><button id="down" aria-label="Halbton tiefer">−</button><select id="key" aria-label="Tonart"></select><button id="up" aria-label="Halbton höher">+</button></span>
