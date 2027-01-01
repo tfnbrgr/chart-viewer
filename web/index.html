@@ -11,7 +11,7 @@ button,select{font:inherit;min-height:44px;min-width:44px;padding:0 12px;border:
 #exit{display:none}.stage header,.stage #input,.stage #road{display:none}.stage #exit{display:block;position:fixed;z-index:4;top:calc(4px + env(safe-area-inset-top));right:6px;opacity:.6}.stage #title{padding:calc(4px + env(safe-area-inset-top)) 210px 4px 14px}#road[hidden]{display:none}#road{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 4px}#road button{min-height:32px;min-width:36px;color:#fff;border:0;font-weight:700}
 #chart{display:flex;justify-content:center;gap:28px;padding:0 10px}
 .col{flex:none}svg{display:block;width:100%;height:auto;overflow:visible;break-inside:avoid;fill:currentColor;color:var(--ink);font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;scroll-margin-top:70px}
-.page{max-width:760px;margin:auto;padding:12px 16px}.page li{margin:6px 0;line-height:1.45}
+.page{max-width:760px;margin:auto;padding:12px 16px}.page li{margin:6px 0;line-height:1.45}#moreHelp{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}#moreHelp summary{cursor:pointer;font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.row input{font:inherit;min-height:44px;padding:0 8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-width:0}
 #src{height:110px;font-size:16px}#prev{border:1px solid var(--line);padding:8px;touch-action:manipulation}
 #prev svg{scroll-margin:60px 0 360px}#editor{padding-bottom:370px}
@@ -50,46 +50,51 @@ header button[aria-current]{background:var(--soft);font-weight:700}#vc{align-ite
 @media print{.imprint{display:none!important}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--soft);cursor:pointer}
 #nns[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#lp{max-width:760px;margin:auto;padding:8px 14px}#lp input{width:100%;box-sizing:border-box;min-height:44px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
-#ls{max-height:60vh;overflow:auto}#ls button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+#lp{max-width:760px;margin:auto;padding:8px 14px}#lp input[type=search]{width:100%;box-sizing:border-box;min-height:44px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+#listActions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}#listTargetLabel{display:flex;align-items:center;gap:6px;flex:1 1 200px}#listCollection{flex:1}#listHelp{font-size:13px;color:var(--rule)}
+#ls{max-height:60vh;overflow:auto}.song-row{display:flex;align-items:center;border-bottom:1px solid var(--line)}.song-row label{display:flex;align-items:center;padding:0 10px;min-height:44px}.song-row input[type=checkbox]{width:20px;height:20px;min-height:20px;padding:0}#ls .song-row button{display:block;flex:1;width:auto;text-align:left;border:0;border-radius:0;background:none}
 #editor:not([hidden]){display:flex;flex-direction:column;padding:6px 10px 0;box-sizing:border-box;overflow:hidden}
 #editor>*{flex:none}#editor .row{margin:4px 0}#editor>#prev{flex:1 1 0;min-height:120px;overflow:auto}
 #editor details{max-height:35vh;overflow:auto}#info{margin:4px 0;font-size:13px;color:var(--rule)}#src{width:100%;box-sizing:border-box;height:70px}
-.tg{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+.tg{display:inline-flex;align-items:center;gap:4px;margin-left:auto}.editor-target{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px}.editor-target label{color:var(--rule);font-size:14px}.editor-target select{min-width:180px}.editor-target span{font-size:13px;color:var(--rule)}
 #insp{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:6px 0;min-height:46px}
 .chip{display:inline-flex;align-items:center;flex:none;gap:4px;background:var(--soft);border-radius:20px;padding:0 4px 0 12px;min-height:40px;font-size:14px}
 .chip.here{outline:2px solid #1f65b7}.chip button{border:0;background:none;min-height:38px;min-width:38px;color:#c0362c}.chip input{font:inherit;width:11em;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:32px}
 #editor #kb{position:static;max-height:44vh;margin:0 -10px}#kb button,#kb select{min-height:40px}#kb .root{min-height:44px}
 #newh{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22/%3E%3C/svg%3E")}#exp,#copy{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v12M7%2011l5%205%205-5M5%2021h14%22/%3E%3C/svg%3E")}#newh::before,#exp::before{content:"";width:21px;height:21px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}#newh,#exp{display:inline-flex;align-items:center}#listBtn::before,#nns::before{content:none}</style><style>
-#library{max-width:760px;margin:auto;padding:12px 16px}.library-controls{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.library-controls select{flex:1 1 180px}.library-card{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 0}.library-card>div:first-child{min-width:0}.library-card strong,.library-card small{display:block;overflow-wrap:anywhere}.library-card small,#libraryMsg{color:var(--rule)}#libraryMsg{min-height:1.5em}#libraryFile,#databaseFile{display:none}
+#library{max-width:760px;margin:auto;padding:12px 16px}.library-controls{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.library-controls select{flex:1 1 180px}.library-card{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 0}.library-card>div:first-child{min-width:0}.library-card strong,.library-card small{display:block;overflow-wrap:anywhere}.library-card small,#libraryMsg{color:var(--rule)}#libraryMsg{min-height:1.5em}#libraryCharts .empty-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#libraryFile,#databaseFile{display:none}
 #libraryBtn{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%207v14M3%205.5A2.5%202.5%200%200%201%205.5%203H12v18H5.5A2.5%202.5%200%200%200%203%2023zM12%203h6.5A2.5%202.5%200%200%201%2021%205.5V23a2.5%202.5%200%200%200-2.5-2H12%22/%3E%3C/svg%3E")}
 #nns{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2019h4v-4h4v-4h4V7h6%22/%3E%3C/svg%3E")}
-#libraryBtn::before,#nns::before{content:"";display:inline-block;flex:none;width:21px;height:21px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-#libraryBtn,#nns{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#listBtn{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%206h9M4%2011h7M4%2016h6M17%207v10a2%202%200%201%201-2-2M17%207l4-1v9a2%202%200%201%201-2-2%22/%3E%3C/svg%3E")}
+#copy{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2013a5%205%200%200%200%207.1%200l2-2a5%205%200%200%200-7.1-7.1l-1.2%201.2M14%2011a5%205%200%200%200-7.1%200l-2%202a5%205%200%200%200%207.1%207.1l1.2-1.2%22/%3E%3C/svg%3E")}
+#saveLibrary{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%203h14v18l-7-4-7%204zM12%207v6M9%2010h6%22/%3E%3C/svg%3E")}
+#libraryBtn::before,#nns::before,#listBtn::before,#copy::before,#saveLibrary::before{content:"";display:inline-block;flex:none;width:21px;height:21px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#libraryBtn,#nns,#listBtn,#copy,#saveLibrary{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 </style></head><body>
 <header><button id="lang">English</button><button id="help">Start</button><button id="edit">Öffnen</button><button id="make">Editor</button><button id="newh"></button><button id="libraryBtn"></button><span id="vc"><select id="songs" aria-label="Song" hidden></select><button id="listBtn" hidden></button>
 <span id="trans"><button id="down" aria-label="Halbton tiefer">−</button><select id="key" aria-label="Tonart"></select><button id="up" aria-label="Halbton höher">+</button></span>
 <button id="mode">Groß</button><button id="dark">Dunkel</button><button id="full">Vollbild</button><button id="nns" aria-pressed="false">1-4-5</button><button id="exp"></button><button id="pdf">PDF</button></span></header>
-<section id="start" class="page"><h1>Willkommen</h1><textarea id="url0" aria-label="iReal-URL" placeholder="irealb://…"></textarea>
-<div class="row"><button id="s1"></button><button id="demo"></button><button id="s2"></button></div><div class="card"><b id="ioT"></b><span id="ioD"></span><label class="btn" id="fileS" for="file" tabindex="0"></label></div><ul>
-<li><b>Öffnen:</b> iReal-Link oben einfügen und „Starten“ tippen. Später kannst du über „Öffnen“ auch eine gespeicherte Datei wählen.</li>
+<section id="start" class="page"><h1>Willkommen</h1><p id="welcomeIntro"></p><textarea id="url0" aria-label="iReal-URL" placeholder="irealb://…"></textarea>
+<div class="row"><button id="s1"></button><button id="demo"></button><button id="s2"></button></div><div class="card"><b id="ioT"></b><span id="ioD"></span><label class="btn" id="fileS" for="file" tabindex="0"></label></div><details id="moreHelp"><summary id="moreHelpLabel"></summary><ul>
+<li><b>Öffnen:</b> iReal-Link oben einfügen und „Chart anzeigen“ tippen. Mit „Datei öffnen …“ kannst du eine gespeicherte Datei wählen.</li>
 <li><b>Tonart:</b> mit − / + oder der Auswahl transponieren.</li>
 <li><b>Ansicht:</b> „Groß“ zeigt eine Spalte mit größerer Schrift auf Seitenhöhe, „1-4-5“ das Nashville-Zahlensystem, „Dunkel“ für die Bühne, „Vollbild“.</li>
-<li><b>Songlisten:</b> Playlist-Link einfügen, dann über „Songliste“ suchen und wechseln.</li>
-<li><b>Schreiben:</b> „Editor“ öffnet den gezeigten Song, „Neu“ beginnt ein leeres Chart. Im Chart eine Zelle antippen, dann auf der Tastatur Grundton und Typ wählen. Der Cursor springt von selbst weiter.</li>
-<li><b>Sichern:</b> „Datei“ bzw. „Chart-Datei speichern“ erzeugt eine .chart-Datei, „iReal-Link kopieren“ im Editor ist für iReal Pro. „PDF“ speichert das Chart als PDF-Datei.</li>
-<li><b>Bibliothek:</b> Chartlisten im Browser speichern, Charts bearbeiten und als .cvdb-Datenbankdatei sichern oder wiederherstellen.</li>
+<li><b>Songlisten:</b> Playlist-Link einfügen, über „Songliste“ suchen und wechseln. Die Suche filtert nur die Anzeige. Songs markieren und ausgewählte oder alle in eine Chartliste speichern.</li>
+<li><b>Schreiben:</b> „Editor“ öffnet das gezeigte Chart. Bei „Neues Chart erstellen“ zuerst Titel und Tonart eingeben. Im Modus „Einfach“ eine Zelle antippen und Grundton sowie Akkordtyp wählen; „Erweitert“ zeigt weitere Zeichen und Takte.</li>
+<li><b>Sichern:</b> „In Bibliothek speichern“ speichert in der ausgewählten Chartliste. „Export .chart“ erstellt eine Datei zum Teilen oder Weiterbearbeiten. „Bibliothek sichern (.cvdb)“ sichert alle Chartlisten.</li>
+<li><b>Bibliothek:</b> Chartlisten im Browser verwalten, gespeicherte Charts bearbeiten und Datenbanken wiederherstellen.</li>
+<li><b>1-4-5:</b> zeigt Akkorde als Nashville-Zahlen relativ zur Tonart.</li>
 </ul><h2>So findest du Charts</h2><ul>
 <li>Öffne das <a href="https://forums.irealpro.com" target="_blank" rel="noopener">iReal-Pro-Forum</a> und suche nach dem Songtitel. Zum Herunterladen brauchst du kein Konto.</li>
 <li>Halte den Song-Link im Beitrag gedrückt (am Computer: Rechtsklick) und wähle „Link kopieren“. Ein kurzes Tippen würde iReal Pro öffnen.</li>
 <li>Link oben einfügen und „Starten“ tippen. Playlists funktionieren auch.</li>
 <li>Eigene Songs aus iReal Pro: Teilen → Chart exportieren → iReal-Pro-Format, per Mail an dich senden und den Link kopieren.</li>
 <li>MusicXML-Dateien kann dieser Viewer nicht öffnen.</li>
-</ul></section>
+</ul></details></section>
 <section id="viewer">
 <div id="input"><p><label id="fileL" for="file" tabindex="0"></label><input type="file" id="file" aria-label="Datei öffnen"></p><textarea id="url" aria-label="iReal-URL" placeholder="irealb://… hier einfügen"></textarea><button id="go">Chart anzeigen</button> <span id="msg" role="status"></span></div>
-<div id="lp" hidden><input id="q" type="search"><div id="ls"></div></div><div id="title"></div><div id="road"></div><div id="chart"></div><button id="exit" aria-label="Exit full screen">✕</button><button id="smode"></button></section>
-<section id="editor" class="page"><div class="row"><button id="new">Neu</button><button id="save"></button><button id="saveLibrary"></button><button id="copy"></button><button id="show">Im Viewer zeigen</button><span class="tg"><button id="eDown">−</button><span id="eTr"></span><button id="eUp">+</button></span></div>
+<div id="lp" hidden><input id="q" type="search"><p id="listHelp"></p><div id="listActions"><label id="listTargetLabel" for="listCollection"></label><select id="listCollection"></select><button id="selectAllSongs"></button><button id="saveSelectedSongs"></button><button id="saveAllSongs"></button></div><p id="listSelection"></p><p id="listSaveMsg" role="status"></p><div id="ls"></div></div><div id="title"></div><div id="road"></div><div id="chart"></div><button id="exit" aria-label="Exit full screen">✕</button><button id="smode"></button></section>
+<section id="editor" class="page"><div class="row"><button id="new">Neu</button><button id="save"></button><button id="saveLibrary"></button><button id="copy"></button><button id="show">Im Viewer zeigen</button><span class="tg"><button id="eDown">−</button><span id="eTr"></span><button id="eUp">+</button></span></div><div class="editor-target"><label id="editorTargetLabel" for="editorCollection"></label><select id="editorCollection"></select><span id="editorTargetMsg" role="status"></span></div>
 <details id="meta"><summary id="metaL"></summary><div class="row"><label><span id="lT"></span><input id="eT" placeholder="Titel"></label><label><span id="lC"></span><input id="eC" placeholder="Nachname Vorname"></label><label><span id="lS"></span><input id="eS" placeholder="Stil"></label><label><span id="lK"></span><select id="eK" aria-label="Tonart"></select></label></div>
 <div id="rawL"></div><textarea id="src" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></details>
 <p id="info"></p><div id="prev"></div><div id="insp"></div><div id="kb"></div></section>
@@ -150,7 +155,7 @@ const L=(a,b,c,d,w=2)=>`<path d="M${a} ${b}L${c} ${d}" stroke="currentColor" str
 const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.5"/>`;
 const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const SH="C C# D D# E F F# G G# A A# B".split(" "),FL="C Db D Eb E F Gb G Ab A Bb B".split(" ");
-let list=[],song,shift=0,big=false,flats=false,nns=false;
+let list=[],selectedListSongs=new Set(),song,shift=0,big=false,flats=false,nns=false;
 const DEG="1 b2 2 b3 3 4 #4 5 b6 6 b7 7".split(" ");
 // numbers are relative to the major key; minor keys use the relative major (A minor: Am = 6-)
 const tonic=()=>{const m=(song.key||"C").match(/^([A-G][#b]?)(-?)/);return m?(pc(m[1])+(m[2]?3:0))%12:0};
@@ -253,14 +258,35 @@ function squeeze(root=$("chart")){
   let lim=1000;for(const o of[...b].reverse()){o.to=Math.min(o.to,lim-o.w);lim=o.to-14;o.n.setAttribute("transform",`translate(${o.to-o.x} 0)`)}});
 }
 const save=()=>{try{localStorage.setItem("irv",JSON.stringify({u:$("url").value,s:shift,i:$("songs").selectedIndex,d:document.body.classList.contains("dark")?"dark":""}))}catch(e){}};
-function showList(){const q=$("q").value.toLowerCase();$("ls").replaceChildren(...list.map((s,i)=>[s,i]).filter(([s])=>(s.title+" "+s.composer).toLowerCase().includes(q)).map(([s,i])=>{const b=document.createElement("button");b.textContent=s.title+" · "+(s.composer||"");b.onclick=()=>{$("lp").hidden=true;pick(i)};return b}))}
-$("listBtn").onclick=()=>{$("lp").hidden=!$("lp").hidden;showList()};$("q").oninput=showList;
+function updateListSelection(){
+ $("listSelection").textContent=t("Ausgewählt: ","Selected: ")+selectedListSongs.size;
+ $("selectAllSongs").textContent=selectedListSongs.size===list.length?t("Auswahl aufheben","Clear selection"):t("Alle Songs auswählen","Select all songs");
+ $("saveSelectedSongs").disabled=!selectedListSongs.size;
+}
+function showList(){
+ const q=$("q").value.toLowerCase();
+ $("ls").replaceChildren(...list.map((s,i)=>[s,i]).filter(([s])=>(s.title+" "+s.composer).toLowerCase().includes(q)).map(([s,i])=>{
+  const row=document.createElement("div");row.className="song-row";
+  const label=document.createElement("label"),check=document.createElement("input");check.type="checkbox";check.checked=selectedListSongs.has(i);check.setAttribute("aria-label",t("Auswählen: ","Select: ")+s.title);
+  check.onchange=()=>{if(check.checked)selectedListSongs.add(i);else selectedListSongs.delete(i);updateListSelection()};
+  label.append(check);
+  const button=document.createElement("button");button.textContent=s.title+" · "+(s.composer||"");button.onclick=()=>{$("lp").hidden=true;pick(i)};
+  row.append(label,button);return row;
+ }));
+ updateListSelection();
+}
+$("listBtn").onclick=()=>{if(!$("lp").hidden){$("lp").hidden=true;return}openSongList()};
+$("q").oninput=showList;
+$("selectAllSongs").onclick=()=>{selectedListSongs.size===list.length?selectedListSongs.clear():selectedListSongs=new Set(list.map((_,i)=>i));showList()};
+$("saveSelectedSongs").onclick=()=>saveListSongs(list.filter((_,i)=>selectedListSongs.has(i)));
+$("saveAllSongs").onclick=()=>saveListSongs(list);
+$("listCollection").onchange=()=>{selectedCollectionId=$("listCollection").value;$("listSaveMsg").textContent=""};
 $("nns").onclick=()=>{nns=!nns;$("nns").setAttribute("aria-pressed",nns);song&&draw()};
 function pick(i,s=0){$("listBtn").hidden=list.length<2;$("vc").hidden=false;song=list[i];shift=s;$("songs").selectedIndex=i;draw()}
 function load(i=0,s=0){
  $("msg").textContent="";
  try{const l=songs($("url").value);if(!l.length)throw Error(t("Im Link wurde kein Song gefunden.","No song found in the link."));
-  list=l;$("songs").replaceChildren(...l.map((x,k)=>new Option(x.title,k)));$("lp").hidden=true;$("input").hidden=true;pick(l[i]?i:0,s)}
+  list=l;selectedListSongs=new Set();$("songs").replaceChildren(...l.map((x,k)=>new Option(x.title,k)));$("lp").hidden=true;$("input").hidden=true;pick(l[i]?i:0,s)}
  catch(e){$("input").hidden=false;$("msg").textContent=e.message}
 }
 const trans=d=>{if(song){shift=(shift+d+12)%12;draw()}};
@@ -334,7 +360,8 @@ function transposed(s,n){n=(n+12)%12;if(!n)return{...s};const names=flatKey(s.ke
  const one=c=>c.replace(/(^|\/)([A-G][#b]?)/g,(m,a,r)=>a+names[(pc(r)+n)%12]);
  return{...s,data:toks(s.data).map(x=>isChord(x)?one(x):x[0]==="("&&x.length>1?"("+one(x.slice(1,-1))+")":x).join(""),key:one(s.key||"C")}}
 const isChord=x=>/^[A-GW]/.test(x||""),isCell=x=>isChord(x)||/^[ xrpn]$/.test(x||"");
-let cur=0,act=-1,mode="",tab=0,step=2,hist=[];
+let cur=0,act=-1,mode="",tab=0,step=1,hist=[];
+let advancedEdit=false;
 const cellsBefore=(a,i)=>a.slice(0,i).filter(isCell).length;
 function put(a){const v=a.join("");if(v!==$("src").value){hist.push($("src").value);$("src").value=v}preview();keys();
  $("prev").children[Math.floor(cellsBefore(a,cur)/16)]?.scrollIntoView({block:"nearest"})}
@@ -377,15 +404,20 @@ function keys(){
  inspect();const kb=$("kb");kb.replaceChildren();
  let line;const row=(de,en)=>{line=document.createElement("div");if(de)line.dataset.l=t(de,en);kb.append(line)};
  const key=(label,fn,cls="")=>{const b=document.createElement("button");b.textContent=label;b.className=cls;b.onclick=fn;line.append(b);return b};
- row();[t("Akkorde","Chords"),t("Takte & Teile","Bars & sections"),t("Zeichen & Text","Symbols & text")].forEach((n,i)=>key(n,()=>{tab=i;keys()},i===tab?"on":""));
+ row();key(t("Einfach","Basic"),()=>{advancedEdit=false;tab=0;step=1;mode="";keys()},!advancedEdit?"on":"");key(t("Erweitert","Advanced"),()=>{advancedEdit=true;tab=0;step=2;keys()},advancedEdit?"on":"");
+ if(advancedEdit){row();[t("Akkorde","Chords"),t("Takte & Teile","Bars & sections"),t("Zeichen & Text","Symbols & text")].forEach((n,i)=>key(n,()=>{tab=i;keys()},i===tab?"on":""))}
  if(tab===0){
   row("1 · Grundton","1 · Root");for(const r of"CDEFGAB")key(r,()=>rootKey(r),"root");key("♯",()=>accKey("#"),"root");key("♭",()=>accKey("b"),"root");
-  row("2 · Akkordtyp","2 · Chord type");for(const q of["","-","7","^7","-7","sus","7sus","h7","o7","6","9","13"])key(q?pretty(q):t("Dur","maj"),()=>change(c=>({...c,q:/^(7|9|13)$/.test(q)&&/^(-|\^|h|o)$/.test(c.q)&&!(c.q==="o"&&q!=="7")&&!(c.q==="h"&&q==="13")?c.q+q:q})));
-  row("Extras","Extras");const s=document.createElement("select");s.append(new Option(t("alle Typen …","all types …"),""),...QUALS.map(q=>new Option(pretty(q),q)));s.onchange=()=>change(c=>({...c,q:s.value}));line.append(s);
-  key("/ Bass",()=>{mode=mode==="bass"?"":"bass";keys()},mode==="bass"?"on":"");
-  key(t("Alternativ","Alternate"),()=>{mode=mode==="alt"?"":"alt";keys()},mode==="alt"?"on":"");
-  key("N.C.",()=>place("n",step));key("٪",()=>place("x",4));key("٪ 2",()=>place("r",8));key("/ "+t("Schlag","beat"),()=>place("p",1));
-  const j=document.createElement("select");j.append(...[[1,t("Sprung: Zelle","Step: cell")],[2,t("Sprung: halber Takt","Step: half bar")],[4,t("Sprung: Takt","Step: bar")]].map(([n,l])=>new Option(l,n)));j.value=step;j.onchange=()=>step=+j.value;line.append(j);
+  row("2 · Akkordtyp","2 · Chord type");for(const q of(advancedEdit?["","-","7","^7","-7","sus","7sus","h7","o7","6","9","13"]:["","-","7","^7","-7","sus"]))key(q?pretty(q):t("Dur","maj"),()=>change(c=>({...c,q:/^(7|9|13)$/.test(q)&&/^(-|\^|h|o)$/.test(c.q)&&!(c.q==="o"&&q!=="7")&&!(c.q==="h"&&q==="13")?c.q+q:q})));
+  if(advancedEdit){
+   row("Extras","Extras");const s=document.createElement("select");s.append(new Option(t("alle Typen …","all types …"),""),...QUALS.map(q=>new Option(pretty(q),q)));s.onchange=()=>change(c=>({...c,q:s.value}));line.append(s);
+   key("/ Bass",()=>{mode=mode==="bass"?"":"bass";keys()},mode==="bass"?"on":"");
+   key(t("Alternativ","Alternate"),()=>{mode=mode==="alt"?"":"alt";keys()},mode==="alt"?"on":"");
+   key("N.C.",()=>place("n",step));key("٪",()=>place("x",4));key("٪ 2",()=>place("r",8));key("/ "+t("Schlag","beat"),()=>place("p",1));
+   const j=document.createElement("select");j.append(...[[1,t("Sprung: Zelle","Step: cell")],[2,t("Sprung: halber Takt","Step: half bar")],[4,t("Sprung: Takt","Step: bar")]].map(([n,l])=>new Option(l,n)));j.value=step;j.onchange=()=>step=+j.value;line.append(j);
+  }else{
+   row("Weitere Basics","More basics");key("N.C.",()=>place("n",step));key(t("+ Zeile","+ Line"),addLine);
+  }
  }else if(tab===1){
   row("Taktstriche","Bar lines");for(const[v,n]of[["|","|"],["[","‖ ["],["]","] ‖"],["{","‖:"],["}",":‖"],["Z",t("Schluss","Final")]])key(n,()=>insert(v));
   row("Teile","Sections");for(const[v,n]of[["*i","Intro"],["*V","Verse"],["*A","A"],["*B","B"],["*C","C"],["*D","D"]])key(n,()=>insert(v));
@@ -398,9 +430,14 @@ function keys(){
   const i=document.createElement("input");i.placeholder=t("Eigener Text","Your text");i.style.cssText="flex:3;font:inherit;min-height:44px";row();line.append(i);
   key(t("Einfügen","Insert"),()=>{const v=i.value.replace(/[<>="]/g,"");if(v)insert("<"+v+">")});
  }
- row("Bewegen und Bearbeiten","Move and edit");key("◀",()=>move(-1));key("▶",()=>move(1));key(t("Leerzelle","Space"),()=>insert(" "));key("⏎ "+t("Zeile","Line"),newLine);key("⌫ "+t("Löschen","Delete"),erase,"del");
- key(t("Zelle raus","Remove cell"),()=>{const a=toks();a.splice(cur,1);act=-1;put(a)});
- key("↶ "+t("Zurück","Undo"),()=>{if(hist.length){$("src").value=hist.pop();act=-1;preview();keys()}});
+ if(advancedEdit){
+  row("Bewegen und Bearbeiten","Move and edit");key("◀",()=>move(-1));key("▶",()=>move(1));key(t("Leerzelle","Space"),()=>insert(" "));key("⏎ "+t("Zeile","Line"),newLine);key("⌫ "+t("Löschen","Delete"),erase,"del");
+  key(t("Zelle raus","Remove cell"),()=>{const a=toks();a.splice(cur,1);act=-1;put(a)});
+  key("↶ "+t("Zurück","Undo"),()=>{if(hist.length){$("src").value=hist.pop();act=-1;preview();keys()}});
+ }else{
+  row("Bearbeiten","Edit");key("◀",()=>move(-1));key("▶",()=>move(1));key(t("⌫ Akkord leeren","⌫ Clear cell"),erase,"del");
+  key("↶ "+t("Rückgängig","Undo"),()=>{if(hist.length){$("src").value=hist.pop();act=-1;preview();keys()}});
+ }
 }
 $("prev").onclick=e=>{const s=e.target.closest("svg");if(!s)return;const r=s.getBoundingClientRect(),col=Math.max(0,Math.min(15,Math.floor(((e.clientX-r.left)/r.width*1000-46)/59.5))),goal=[...$("prev").children].indexOf(s)*16+col;
  const a=toks();let i=nextCell(a,0),n=0;while(i<a.length&&n<goal){i=nextCell(a,i+1);n++}
@@ -415,7 +452,8 @@ function preview(){
  const at=cellsBefore(toks(),cur);while(rows.length<=Math.floor(at/16))rows.push({svg:"",gap:0});
  $("prev").innerHTML=rows.map((r,i)=>`<svg viewBox="0 -6 1000 122" style="margin-top:${r.gap*6}px"><rect x="0" y="0" width="1000" height="110" fill="transparent"/>${i===Math.floor(at/16)?`<rect x="${X(at%16)}" y="22" width="59.5" height="70" rx="6" style="fill:#3b8ef0;opacity:.35"/>`:""}${r.svg}</svg>`).join("");
   squeeze($("prev"));
- $("info").textContent=t(`Zelle antippen und lostippen. ${Math.ceil(n/16)} von höchstens 12 Zeilen.`,`Tap a cell and start typing. ${Math.ceil(n/16)} of at most 12 lines.`);
+ const instruction=$("eT").value.trim()?t("Zelle antippen und Akkordtyp wählen. „Erweitert“ zeigt zusätzliche Zeichen.","Tap a cell and choose a chord type. “Advanced” has more symbols."):t("Trage zuerst oben Titel und Tonart ein, tippe dann eine Zelle an und wähle Grundton sowie Akkordtyp.","Enter a title and key above, then tap a cell and choose a root and chord type.");
+ $("info").textContent=instruction+" "+t(`${Math.ceil(n/16)} von höchstens 12 Zeilen.`,`${Math.ceil(n/16)} of at most 12 lines.`);
  try{localStorage.setItem("irvDraft",JSON.stringify(current()))}catch(e){}
 }
 function fill(s){
@@ -427,7 +465,7 @@ const blank=()=>({parts:null,book:true,title:"",composer:"",style:"",key:"C",dat
 let trn=0;
 const fit=()=>{if(!$("editor").hidden)$("editor").style.height=innerHeight-document.querySelector("header").offsetHeight-1+"px"};
 addEventListener("resize",fit);
-function openEditor(s){view("editor");fit();if(s){fill(s);trn=0}preview();keys();$("eTr").textContent=t("Transponieren","Transpose")+(trn?" "+(trn>0?"+":"")+trn:"")}
+function openEditor(s){view("editor");fit();if(s){fill(s);trn=0}updateEditorTarget();preview();keys();$("eTr").textContent=t("Transponieren","Transpose")+(trn?" "+(trn>0?"+":"")+trn:"")}
 function eTranspose(d){const s=transposed(current(),d);trn=(trn+d)%12;hist.push($("src").value);fill2(s);openEditor()}
 const fill2=s=>{if(![...$("eK").options].some(o=>o.value===s.key))$("eK").add(new Option(s.key,s.key));$("eK").value=s.key;$("src").value=s.data};
 $("eUp").onclick=()=>eTranspose(1);$("eDown").onclick=()=>eTranspose(-1);
@@ -495,6 +533,37 @@ async function ensureLibrary(){
  if(!selectedCollectionId)selectedCollectionId=libraryData.collections[0].id;
 }
 const activeCollection=()=>libraryData?.collections.find(c=>c.id===selectedCollectionId);
+async function updateEditorTarget(){
+ const select=$("editorCollection");$("editorTargetMsg").textContent=t("Chartlisten werden geladen…","Loading chart lists…");
+ try{
+  await ensureLibrary();
+  const c=libraryData.collections.find(item=>item.id===(selectedCollectionId||editingLibraryCollectionId))||libraryData.collections[0];
+  selectedCollectionId=c.id;select.replaceChildren(...libraryData.collections.map(item=>new Option(item.name,item.id)));select.value=c.id;
+  $("editorTargetMsg").textContent="";
+ }catch(e){select.replaceChildren();$("editorTargetMsg").textContent=t("Chartlisten konnten nicht geladen werden: ","Could not load chart lists: ")+e.message}
+}
+$("editorCollection").onchange=()=>{selectedCollectionId=$("editorCollection").value;$("editorTargetMsg").textContent=""};
+async function openSongList(){
+ $("lp").hidden=false;$("listSaveMsg").textContent="";showList();
+ try{
+  await ensureLibrary();
+  const c=libraryData.collections.find(item=>item.id===selectedCollectionId)||libraryData.collections[0];
+  selectedCollectionId=c.id;
+  $("listCollection").replaceChildren(...libraryData.collections.map(item=>new Option(item.name,item.id)));
+  $("listCollection").value=c.id;
+ }catch(e){$("listSaveMsg").textContent=t("Bibliothek konnte nicht geöffnet werden: ","Could not open library: ")+e.message}
+}
+async function saveListSongs(songs){
+ if(!songs.length){$("listSaveMsg").textContent=t("Keine Songs zum Speichern ausgewählt.","No songs selected to save.");return}
+ try{
+  await ensureLibrary();
+  const c=libraryData.collections.find(item=>item.id===$("listCollection").value)||activeCollection();
+  if(!c)throw Error(t("Erstelle zuerst eine Chartliste in der Bibliothek.","Create a chart list in the library first."));
+  c.charts.push(...songs.map(song=>({id:makeId(),song})));
+  await writeDatabase(libraryData);selectedCollectionId=c.id;selectedListSongs.clear();showList();
+  $("listSaveMsg").textContent=t("Gespeichert in „","Saved to “")+c.name+"”: "+songs.length;
+ }catch(e){$("listSaveMsg").textContent=t("Speichern fehlgeschlagen: ","Save failed: ")+e.message}
+}
 function libraryStatus(message){$("libraryMsg").textContent=message}
 function renderLibrary(){
  const select=$("collectionSelect");select.replaceChildren(...(libraryData?.collections||[]).map(c=>new Option(c.name,c.id)));
@@ -502,8 +571,20 @@ function renderLibrary(){
  const collection=activeCollection(),box=$("libraryCharts");box.replaceChildren();
  $("renameCollection").disabled=!collection;$("deleteCollection").disabled=!collection;
  $("importCharts").disabled=!collection;
- if(!collection){box.textContent=t("Erstelle eine Chartliste, um Charts zu speichern.","Create a chart list to save charts.");return}
- if(!collection.charts.length){box.textContent=t("Diese Chartliste ist noch leer.","This chart list is empty.");return}
+ if(!collection){
+  const message=document.createElement("p"),actions=document.createElement("div"),create=document.createElement("button"),importFile=document.createElement("button");
+  message.textContent=t("Erstelle eine Chartliste oder importiere eine Datenbank, um loszulegen.","Create a chart list or import a database to get started.");
+  actions.className="empty-actions";create.textContent=t("Chartliste erstellen","Create chart list");create.onclick=()=>$("newCollection").click();
+  importFile.textContent=t("Datenbank wiederherstellen","Restore database");importFile.onclick=()=>$("databaseFile").click();
+  actions.append(create,importFile);box.append(message,actions);return;
+ }
+ if(!collection.charts.length){
+  const message=document.createElement("p"),actions=document.createElement("div"),create=document.createElement("button"),importFile=document.createElement("button");
+  message.textContent=t("Noch keine Charts. Erstelle ein Chart oder importiere eine .chart-Datei in diese Liste.","No charts yet. Create a chart or import a .chart file into this list.");
+  actions.className="empty-actions";create.textContent=t("Neues Chart erstellen","Create new chart");create.onclick=()=>{editingLibraryChartId="";editingLibraryCollectionId="";advancedEdit=false;tab=0;step=1;openEditor(blank());$("meta").open=true};
+  importFile.textContent=t(".chart-Datei importieren","Import .chart file");importFile.onclick=()=>$("libraryFile").click();
+  actions.append(create,importFile);box.append(message,actions);return;
+ }
  for(const entry of collection.charts){
   const card=document.createElement("div");card.className="library-card";
   const details=document.createElement("div"),title=document.createElement("strong"),sub=document.createElement("small");
@@ -572,11 +653,13 @@ $("databaseFile").onchange=async e=>{
 };
 $("saveLibrary").onclick=async()=>{
  try{
-  await ensureLibrary();let collection=libraryData.collections.find(c=>c.id===editingLibraryCollectionId)||activeCollection();
+  await ensureLibrary();let collection=libraryData.collections.find(c=>c.id===$("editorCollection").value)||activeCollection();
   if(!collection){collection={id:makeId(),name:t("Meine Charts","My charts"),charts:[]};libraryData.collections.push(collection)}
-  const song=current(),entry=collection.charts.find(c=>c.id===editingLibraryChartId);
-  if(entry)entry.song=song;else{const created={id:makeId(),song};collection.charts.push(created);editingLibraryChartId=created.id;editingLibraryCollectionId=collection.id}
-  selectedCollectionId=collection.id;await writeDatabase(libraryData);$("info").textContent=t("In der Bibliothek gespeichert.","Saved in library.");
+  const song=current(),source=libraryData.collections.find(c=>c.id===editingLibraryCollectionId),entry=source?.charts.find(c=>c.id===editingLibraryChartId);
+  if(entry){entry.song=song;if(source!==collection){source.charts=source.charts.filter(c=>c.id!==entry.id);collection.charts.push(entry)}}
+  else{const created={id:makeId(),song};collection.charts.push(created);editingLibraryChartId=created.id}
+  selectedCollectionId=collection.id;editingLibraryCollectionId=collection.id;await writeDatabase(libraryData);
+  $("info").textContent=t("In „","Saved in “")+collection.name+t("“ gespeichert.","“.");
  }catch(e){$("info").textContent=t("Speichern fehlgeschlagen: ","Save failed: ")+e.message}
 };
 $("save").onclick=()=>{const s=current();saveChart([s],s.title)};
@@ -584,7 +667,7 @@ $("exp").onclick=()=>{if(!song)return;const l=list.map(s=>s===song?transposed(s,
 $("copy").onclick=async()=>{const l=link(current());try{await navigator.clipboard.writeText(l);$("info").textContent=t("iReal-Link kopiert.","iReal link copied.")}
  catch(e){$("meta").open=true;$("src").insertAdjacentHTML("afterend",`<textarea readonly id="lk">${esc(l)}</textarea>`);$("lk").select()}};
 $("show").onclick=()=>{$("url").value=chartFile([current()]);view("viewer");load()};
-$("new").onclick=()=>{if($("new").dataset.sure){delete $("new").dataset.sure;$("new").textContent=t("Neu","New");editingLibraryChartId="";editingLibraryCollectionId="";fill(blank());preview()}else{$("new").dataset.sure=1;$("new").textContent=t("Entwurf verwerfen?","Discard draft?")}};
+$("new").onclick=()=>{if($("new").dataset.sure){delete $("new").dataset.sure;$("new").textContent=t("Neu","New");editingLibraryChartId="";editingLibraryCollectionId="";fill(blank());$("meta").open=true;advancedEdit=false;tab=0;step=1;preview();keys()}else{$("new").dataset.sure=1;$("new").textContent=t("Entwurf verwerfen?","Discard draft?")}};
 for(const id of["src","eT","eC","eS","eK"])$(id).oninput=preview;
 const openViewer=()=>{view("viewer");song?draw():$("input").hidden=false};
 $("help").onclick=()=>{last={u:$("url").value,i:$("songs").selectedIndex,s:shift};$("url0").value="";view("start")};
@@ -595,21 +678,22 @@ $("demo").onclick=()=>start("irealb://Sara%20Smile%3DHall%20and%20Oates%3D%3DR'n
 $("edit").onclick=()=>{if($("viewer").hidden){openViewer();$("input").hidden=false}else $("input").hidden=!$("input").hidden;song&&draw();if(!$("input").hidden)$("url").select()};
 new MutationObserver(()=>$("edit").setAttribute("aria-expanded",!$("input").hidden&&!$("viewer").hidden)).observe($("viewer"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
 $("make").onclick=()=>{editingLibraryChartId="";editingLibraryCollectionId="";openEditor(!$("viewer").hidden&&song?transposed(song,shift):null)};
-$("newh").onclick=()=>{editingLibraryChartId="";editingLibraryCollectionId="";openEditor(blank())};
-$("s2").onclick=()=>{editingLibraryChartId="";editingLibraryCollectionId="";openEditor(blank())};
+$("newh").onclick=()=>{editingLibraryChartId="";editingLibraryCollectionId="";advancedEdit=false;tab=0;step=1;openEditor(blank());$("meta").open=true};
+$("s2").onclick=()=>{editingLibraryChartId="";editingLibraryCollectionId="";advancedEdit=false;tab=0;step=1;openEditor(blank());$("meta").open=true};
 $("file").onchange=async e=>{const f=e.target.files[0];if(f){view("viewer");$("url").value=await f.text();load()}e.target.value=""};
 const UI={imprintLabel:["Verantwortlich:","Responsible:"],newh:["Neues Chart","New chart"],listBtn:["Songliste","Song list"],exp:["Datei","File"],save:["Chart-Datei speichern","Save chart file"],copy:["iReal-Link kopieren","Copy iReal link"],metaL:["Titel, Tonart und Textansicht","Title, key and text view"],ioT:["Öffnen und Exportieren","Open and export"],ioD:["Öffnet iReal-Links, Songlisten und .chart-Dateien. Exportiert als .chart-Datei (zum Weiterbearbeiten), als PDF (zum Lesen) oder als iReal-Link.","Opens iReal links, song lists and .chart files. Exports as a .chart file (for further editing), PDF (for reading) or iReal link."],fileS:["Datei öffnen …","Open file …"],fileL:["Gespeicherte Datei wählen …","Choose saved file …"],lT:["Titel","Title"],lC:["Komponist","Composer"],lS:["Stil","Style"],lK:["Tonart","Key"],help:["Start","Start"],edit:["Öffnen","Open"],make:["Editor","Editor"],dark:["Dunkel","Dark"],full:["Vollbild","Full screen"],go:["Chart anzeigen","Show chart"],new:["Neu","New"],show:["Im Viewer zeigen","Show in viewer"],s1:["Starten","Start"],demo:["Demo-Chart laden","Load demo chart"],s2:["Neues Chart schreiben","Write a new chart"]};
-Object.assign(UI,{libraryBtn:["Bibliothek","Library"],libraryTitle:["Chart-Bibliothek","Chart library"],libraryHelp:["Chartlisten und Charts bleiben in diesem Browser gespeichert. Mit .cvdb kannst du die gesamte Bibliothek sichern und auf einem anderen Gerät importieren.","Chart lists and charts stay in this browser. Export the whole library as .cvdb to back it up or import it on another device."],newCollection:["Neue Chartliste","New chart list"],renameCollection:["Liste umbenennen","Rename list"],deleteCollection:["Liste löschen","Delete list"],importCharts:[".chart-Liste importieren","Import .chart list"],exportDatabase:["Datenbank exportieren","Export database"],importDatabase:["Datenbank importieren","Import database"],saveLibrary:["In Bibliothek speichern","Save to library"]});
+Object.assign(UI,{libraryBtn:["Bibliothek","Library"],libraryTitle:["Chart-Bibliothek","Chart library"],libraryHelp:["Chartlisten und Charts bleiben in diesem Browser gespeichert. Mit .cvdb kannst du die gesamte Bibliothek sichern und auf einem anderen Gerät importieren.","Chart lists and charts stay in this browser. Export the whole library as .cvdb to back it up or import it on another device."],newCollection:["Neue Chartliste","New chart list"],renameCollection:["Liste umbenennen","Rename list"],deleteCollection:["Liste löschen","Delete list"],importCharts:[".chart-Liste importieren","Import .chart list"],exportDatabase:["Datenbank exportieren","Export database"],importDatabase:["Datenbank importieren","Import database"],saveLibrary:["In Bibliothek speichern","Save to library"],listTargetLabel:["Speichern in","Save to"],saveSelectedSongs:["Ausgewählte speichern","Save selected"],saveAllSongs:["Alle speichern","Save all"]});
+Object.assign(UI,{welcomeIntro:["Füge einen iReal-Link ein, öffne eine Datei oder probiere zuerst das Demo-Chart aus.","Paste an iReal link, open a file, or try the demo first."],moreHelpLabel:["Weitere Funktionen und Hilfe","More features and help"],s1:["Chart anzeigen","Open chart"],s2:["Neues Chart erstellen","Create new chart"],edit:["Link öffnen","Open link"],exp:["Export .chart","Export .chart"],save:["Export .chart","Export .chart"],ioT:["Datei öffnen und exportieren","Open and export files"],ioD:["Öffne iReal-Links oder .chart-Dateien. „In Bibliothek speichern“ bleibt in diesem Browser. Export .chart teilt einzelne Charts; .cvdb sichert die ganze Bibliothek.","Open iReal links or .chart files. “Save to library” stays in this browser. Export .chart to share charts; .cvdb backs up the whole library."],libraryHelp:["Chartlisten und Charts bleiben nur in diesem Browser gespeichert. Exportiere ein .cvdb-Backup, um sie zu übertragen oder wiederherzustellen.","Chart lists and charts are stored only in this browser. Export a .cvdb backup to transfer or restore them."],importCharts:["Charts aus .chart importieren","Import charts from .chart"],exportDatabase:["Bibliothek sichern (.cvdb)","Back up library (.cvdb)"],importDatabase:["Backup wiederherstellen (.cvdb)","Restore backup (.cvdb)"],listTargetLabel:["Speichern in Chartliste","Save to chart list"],saveAllSongs:["Alle Songs speichern","Save all songs"],editorTargetLabel:["Speichern in Chartliste","Save to chart list"]});
 const PH={url:["irealb://… hier einfügen","paste irealb://… here"],url0:["Deinen iReal-Link hier einfügen","Paste your iReal link here"],eT:["Titel","Title"],eC:["Nachname Vorname","Last name First name"],eS:["Stil","Style"]};
-const ARIA={songs:["Song","Song"],down:["Halbton tiefer","Semitone down"],up:["Halbton höher","Semitone up"],key:["Tonart","Key"],url:["iReal-URL","iReal URL"],file:["Datei öffnen","Open file"],eK:["Tonart","Key"],src:["Akkordfolge","Chord progression"],collectionSelect:["Chartliste","Chart list"]};
+const ARIA={songs:["Song","Song"],down:["Halbton tiefer","Semitone down"],up:["Halbton höher","Semitone up"],key:["Tonart","Key"],url:["iReal-URL","iReal URL"],file:["Datei öffnen","Open file"],eK:["Tonart","Key"],src:["Akkordfolge","Chord progression"],collectionSelect:["Chartliste","Chart list"],listCollection:["Chartliste zum Speichern","Chart list to save to"],editorCollection:["Chartliste zum Speichern","Chart list to save to"]};
 const START=[...$("start").querySelectorAll("h1,h2,ul")].map(e=>[e,e.innerHTML]);
-const EN=["Welcome",`<li><b>Open:</b> paste an iReal link above and tap “Start”. Later, “Open” also lets you pick a saved file.</li>
+const EN=["Welcome",`<li><b>Open:</b> paste an iReal link above and tap “Open chart”, or choose a saved file with “Open file …”.</li>
 <li><b>Key:</b> transpose with − / + or the menu.</li>
 <li><b>View:</b> “Large” shows one column with bigger chords at page height, “1-4-5” the Nashville number system, “Dark” for the stage, “Full screen”.</li>
-<li><b>Song lists:</b> paste a playlist link, then search and switch with “Song list”.</li>
-<li><b>Write:</b> “Editor” opens the song on screen, “New” starts an empty chart. Tap a cell in the chart, then pick root and type on the keyboard. The cursor moves on by itself.</li>
-<li><b>Save:</b> “File” or “Save chart file” creates a .chart file; “Copy iReal link” in the editor is for iReal Pro. “PDF” saves the chart as a PDF file.</li>
-<li><b>Library:</b> save chart lists in this browser, edit saved charts and back up or restore everything as a .cvdb database file.</li>`,"Where to find charts",`<li>Open the <a href="https://forums.irealpro.com" target="_blank" rel="noopener">iReal Pro forum</a> and search for the song title. Downloading needs no account.</li>
+<li><b>Song lists:</b> search and switch with “Song list”. Search only filters what is shown; select songs or “Select all songs”, choose a chart list and save.</li>
+<li><b>Write:</b> “Editor” opens the current chart. For a new chart, enter its title and key first. In “Basic”, tap a cell and choose a root and chord type; “Advanced” has more symbols and bars.</li>
+<li><b>Save:</b> “Save to library” stores in the selected browser list. “Export .chart” creates a shareable/editable chart file; “Back up library (.cvdb)” exports all lists.</li>
+<li><b>Library:</b> manage chart lists in this browser, edit charts, and restore database backups.</li>`,"Where to find charts",`<li>Open the <a href="https://forums.irealpro.com" target="_blank" rel="noopener">iReal Pro forum</a> and search for the song title. Downloading needs no account.</li>
 <li>Press and hold the song link in the post (on a computer: right-click) and choose “Copy link”. A short tap would open iReal Pro.</li>
 <li>Paste the link above and tap “Start”. Playlists work too.</li>
 <li>Your own songs from iReal Pro: Share → export chord chart → iReal Pro format, mail it to yourself and copy the link.</li>
@@ -623,10 +707,11 @@ function setLang(){
  START.forEach(([e,de],i)=>e.innerHTML=t(de,EN[i]));
  darkLabel();
  document.body.classList.toggle("big",big);
- $("rawL").textContent=t("Als Text bearbeiten","Edit as text");$("q").placeholder=t("Titel oder Komponist suchen","Search title or composer");keys();
+ $("rawL").textContent=t("Als Text bearbeiten","Edit as text");$("q").placeholder=t("Titel oder Komponist suchen","Search title or composer");$("listHelp").textContent=t("Die Suche filtert nur die Anzeige. „Alle Songs auswählen“ wählt die ganze Playlist aus.","Search filters the display only. “Select all songs” selects the entire playlist.");keys();if(!$("lp").hidden)showList();
  $("msg").textContent="";
  if(!$("editor").hidden)preview();
  if(!$("viewer").hidden&&song)draw();
+ if(!$("library").hidden)renderLibrary();
 }
 $("lang").onclick=()=>{lang=t("en","de");try{localStorage.setItem("irvLang",lang)}catch(e){}setLang()};
 let st={},d0;try{st=JSON.parse(localStorage.getItem("irv"))||{};d0=JSON.parse(localStorage.getItem("irvDraft"))}catch(e){}
