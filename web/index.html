@@ -117,7 +117,7 @@ header #settings{display:flex;align-items:center;gap:4px;margin-left:auto}header
 <details id="meta"><summary id="metaL"></summary><div class="row"><label><span id="lT"></span><input id="eT" placeholder="Titel"></label><label><span id="lC"></span><input id="eC" placeholder="Nachname Vorname"></label><label><span id="lS"></span><input id="eS" placeholder="Stil"></label><label><span id="lK"></span><select id="eK" aria-label="Tonart"></select></label></div>
 <div id="rawL"></div><textarea id="src" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></details>
 <p id="info"></p><div id="prev"></div><div id="insp"></div><div id="kb"></div></section>
-<section id="library" class="page" hidden><h1 id="libraryTitle"></h1><p id="libraryHelp"></p><div class="library-controls"><select id="collectionSelect" aria-label="Chart list"></select><button id="newCollection"></button><button id="renameCollection"></button><button id="deleteCollection"></button></div><div class="library-controls"><input id="librarySearch" type="search" autocomplete="off"><button id="importCharts"></button><input id="libraryFile" type="file" accept=".chart,application/json"><button id="exportDatabase"></button><button id="importDatabase"></button><input id="databaseFile" type="file" accept=".cvdb,application/json"></div><p id="libraryMsg" role="status"></p><div id="libraryCharts"></div></section>
+<section id="library" class="page" hidden><h1 id="libraryTitle"></h1><p id="libraryHelp"></p><div class="library-controls"><select id="collectionSelect" aria-label="Chart list"></select><button id="newCollection"></button><button id="renameCollection"></button><button id="deleteCollection"></button></div><div class="library-controls"><input id="librarySearch" type="search" autocomplete="off"><button id="importCharts"></button><input id="libraryFile" type="file" accept=".chart,application/json"><button id="exportDatabase"></button><button id="importDatabase"></button><input id="databaseFile" type="file"></div><p id="libraryMsg" role="status"></p><div id="libraryCharts"></div></section>
 <footer id="imprint" class="imprint"><span id="imprintLabel">Verantwortlich:</span> <span id="imprintName">Tim Neuberger</span> · <a href="mailto:tim@bonnytones.de">tim@bonnytones.de</a></footer>
 <script>
 let lang="de";try{lang=localStorage.getItem("irvLang")||(navigator.language.startsWith("de")?"de":"en")}catch(e){}
@@ -689,7 +689,7 @@ $("libraryFile").onchange=async e=>{
  finally{e.target.value=""}
 };
 $("exportDatabase").onclick=async()=>{
- try{await ensureLibrary();const value=JSON.stringify(libraryData,null,2);download("chart-viewer.cvdb",new Blob([value],{type:"application/vnd.chartviewer.database+json"}));libraryStatus(t("Datenbank exportiert.","Database exported."))}
+ try{await ensureLibrary();const value=JSON.stringify(libraryData,null,2);download("chart-viewer.cvdb",new Blob([value],{type:"application/json"}));libraryStatus(t("Datenbank exportiert.","Database exported."))}
  catch(e){libraryStatus(t("Export fehlgeschlagen: ","Export failed: ")+e.message)}
 };
 $("importDatabase").onclick=()=>$("databaseFile").click();
