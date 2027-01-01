@@ -28,4 +28,4 @@ In the repository, open **Settings → Pages → Build and deployment**, set **S
 The repository must use the `main` branch in the workflow trigger above. If the default branch changes, update that trigger to match.
 
 ## Contact
-Rights holders with concerns can reach me at: **[add email]**. I will respond promptly and, if the concern is justified, take the affected content or the project offline.
+Rights holders with concerns can reach Tim Neuberger at: **mail@timneuberger.de**. Concerns will be reviewed promptly, and justified requests may result in affected content or the project being taken offline.
