@@ -16,7 +16,9 @@ The **Library** stores chart lists and charts in the browser's IndexedDB storage
 
 A `.cvdb` file is UTF-8 JSON with `format: "chartviewer-database"`, `version: 1`, and a `collections` array. Each collection has an `id`, `name`, and `charts` array; each chart entry has an `id` and a `song` object using the viewer's existing chart data fields. The Library can also import the existing `.chart` song-list format into the selected chart list. A playlist's **Song list** panel can save selected songs or all songs to a chosen chart list.
 
-Use **Save to library** for browser-local storage, **Export .chart** to share or edit chart files, and **Back up library (.cvdb)** to back up all chart lists.
+The library supports sorting by title, composer/artist, style, or date added, plus search and composer/artist or style filters. Charts can be marked as favorites. Favorite status and date added are stored as optional chart-entry fields in `.cvdb` backups; older version 1 backups without these fields remain supported.
+
+Use **Save to library** for browser-local storage, **Export .chart** to share or edit chart files, and **Back up library (.cvdb)** to back up all chart lists. When the browser already has saved charts, the library opens automatically on launch.
 
 ## Content
 - The project does not provide songs or chart collections.
