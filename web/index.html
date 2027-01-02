@@ -143,10 +143,60 @@ header #settings{display:flex;align-items:center;gap:4px;margin-left:auto;flex:n
  #editor>#insp{grid-area:inspect;min-height:40px}
  #editor>#kb{grid-area:keyboard;min-height:0;max-height:none;height:100%;margin:0;border:1px solid var(--line);border-radius:8px}
 }
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#appLayout{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);flex:1;min-height:0}
+#library{max-width:none;min-width:0;margin:0;padding:14px;overflow:auto;border-right:1px solid var(--line)}
+#workspace{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+#library .library-heading{align-items:center;gap:8px;margin-bottom:12px}
+#library h1{font-size:21px}
+#library .library-heading p{font-size:12px}
+#library .library-heading-actions{display:flex;flex-direction:column;gap:4px;flex:none}
+#library .library-heading-actions button{min-height:32px;padding:0 8px;font-size:12px;white-space:nowrap}
+#randomChart{flex:none;min-width:0;min-height:32px;padding:0 9px;font-size:12px;white-space:nowrap}
+#library .library-workspace{grid-template-columns:minmax(0,1fr);align-items:stretch;gap:8px;padding:10px}
+#library .library-list-menu,#library .library-data-menu{position:static;flex-wrap:wrap;white-space:normal;margin-top:6px;box-shadow:none}
+#library .library-filters{grid-template-columns:minmax(0,1fr);gap:8px}
+#library .library-filters .library-field:nth-child(2){grid-column:auto}
+#library .library-card{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 0}
+#library .library-card-actions{flex-wrap:wrap}
+#library .library-search-row{gap:6px;margin:10px 0 8px}
+#library #favoritesOnly{min-width:44px;padding:0 8px;font-size:12px}
+#library .library-results-heading{align-items:flex-start;gap:6px}
+.stage #appLayout{grid-template-columns:minmax(0,1fr)}
+.stage #library{display:none}
+.stage #imprint{display:none}
+@media(max-width:760px){
+ #appLayout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(170px,38dvh) minmax(0,1fr)}
+ #library{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}
+}
+@media print{
+ body{height:auto;display:block;overflow:visible}
+ #appLayout{display:block}
+ #library{display:none!important}
+ #workspace{overflow:visible}
+ #imprint{display:none}
+}
 </style></head><body>
-<header><nav id="primaryNav" aria-label="Hauptnavigation"><button id="libraryBtn"></button><button id="help">Start</button><button id="viewerTab">Viewer</button><button id="make">Editor</button></nav><span id="settings"><button id="lang">English</button><button id="dark">Dunkel</button></span><span id="vc" hidden><button id="edit" aria-expanded="false"></button><select id="songs" aria-label="Song" hidden></select><button id="listBtn" hidden></button>
+<header><nav id="primaryNav" aria-label="Hauptnavigation"><button id="help">Start</button><button id="viewerTab">Viewer</button><button id="make">Editor</button></nav><span id="settings"><button id="lang">English</button><button id="dark">Dunkel</button></span><span id="vc" hidden><button id="edit" aria-expanded="false"></button><select id="songs" aria-label="Song" hidden></select><button id="listBtn" hidden></button>
 <span id="trans"><button id="down" aria-label="Halbton tiefer">−</button><select id="key" aria-label="Tonart"></select><button id="spelling" aria-label="♭-Schreibweise verwenden" aria-pressed="false">♯</button><button id="up" aria-label="Halbton höher">+</button></span>
 <button id="mode">Groß</button><button id="full">Vollbild</button><button id="nns" aria-pressed="false">1-4-5</button><button id="exp"></button><button id="pdf">PDF</button></span></header>
+<div id="appLayout">
+<aside id="library" class="page">
+ <div class="library-heading"><div><h1 id="libraryTitle"></h1><p id="libraryHelp"></p></div><div class="library-heading-actions"><button id="randomChart" type="button"></button><button id="newLibraryChart" type="button"></button></div></div>
+ <div class="library-workspace">
+  <label class="library-field"><span id="libraryCollectionLabel"></span><select id="collectionSelect" aria-label="Chart list"></select></label>
+  <details class="library-list-tools"><summary id="libraryListToolsLabel"></summary><div class="library-list-menu"><button id="newCollection"></button><button id="renameCollection"></button><button id="deleteCollection"></button></div></details>
+ </div>
+ <div class="library-search-row"><input id="librarySearch" type="search" autocomplete="off"><button id="favoritesOnly" type="button" aria-pressed="false"></button></div>
+ <div class="library-filters">
+  <label class="library-field"><span id="librarySortLabel"></span><select id="librarySort" aria-label="Sort charts"></select></label>
+  <label class="library-field"><span id="composerFilterLabel"></span><select id="composerFilter" aria-label="Filter by composer or artist"></select></label>
+  <label class="library-field"><span id="styleFilterLabel"></span><select id="styleFilter" aria-label="Filter by style"></select></label>
+ </div>
+ <div class="library-results-heading"><p id="libraryCount"></p><details class="library-data-tools"><summary id="libraryDataToolsLabel"></summary><div class="library-data-menu"><button id="importCharts"></button><input id="libraryFile" type="file" accept=".chart,application/json"><button id="exportDatabase"></button><button id="importDatabase"></button><input id="databaseFile" type="file"></div></details></div>
+ <p id="libraryMsg" role="status"></p><div id="libraryCharts"></div>
+</aside>
+<main id="workspace">
 <section id="start" class="page"><h1>Willkommen</h1><p id="welcomeIntro"></p><textarea id="url0" aria-label="iReal-URL" placeholder="irealb://…"></textarea>
 <div class="row"><button id="s1"></button><button id="demo"></button><button id="s2"></button></div><div class="card"><b id="ioT"></b><span id="ioD"></span><label class="btn" id="fileS" for="file" tabindex="0"></label></div><details id="moreHelp"><summary id="moreHelpLabel"></summary><ul>
 <li><b>Öffnen:</b> iReal-Link oben einfügen und „Chart anzeigen“ tippen. Mit „Datei öffnen …“ kannst du eine gespeicherte Datei wählen.</li>
@@ -155,7 +205,7 @@ header #settings{display:flex;align-items:center;gap:4px;margin-left:auto;flex:n
 <li><b>Playlists:</b> Playlist-Link einfügen und über „Playlist“ Songs suchen und wechseln. Die Suche filtert nur die Anzeige. Songs markieren und ausgewählte oder alle in eine Chartliste der Bibliothek speichern.</li>
 <li><b>Schreiben:</b> „Editor“ öffnet das gezeigte Chart. Bei „Neues Chart erstellen“ zuerst Titel und Tonart eingeben. Im Modus „Einfach“ eine Zelle antippen und Grundton sowie Akkordtyp wählen; „Erweitert“ zeigt weitere Zeichen und Takte.</li>
 <li><b>Sichern:</b> „In Bibliothek speichern“ speichert in der ausgewählten Chartliste. „Export .chart“ erstellt eine Datei zum Teilen oder Weiterbearbeiten. „Bibliothek sichern (.cvdb)“ sichert alle Chartlisten.</li>
-<li><b>Bibliothek:</b> Charts nach Titel, Komponist oder Stil sortieren und filtern, Favoriten markieren und Chartlisten verwalten.</li>
+<li><b>Bibliothek:</b> bleibt links geöffnet. Charts nach Titel, Komponist oder Stil sortieren und filtern, Favoriten markieren und Chartlisten verwalten. „Zufall“ öffnet ein Chart zum Üben.</li>
 <li><b>1-4-5:</b> zeigt Akkorde als Nashville-Zahlen relativ zur Tonart.</li>
 </ul><h2>So findest du Charts</h2><ul>
 <li>Öffne das <a href="https://forums.irealpro.com" target="_blank" rel="noopener">iReal-Pro-Forum</a> und suche nach dem Songtitel. Zum Herunterladen brauchst du kein Konto.</li>
@@ -171,22 +221,8 @@ header #settings{display:flex;align-items:center;gap:4px;margin-left:auto;flex:n
 <details id="meta"><summary id="metaL"></summary><div class="row"><label><span id="lT"></span><input id="eT" placeholder="Titel"></label><label><span id="lC"></span><input id="eC" placeholder="Nachname Vorname"></label><label><span id="lS"></span><input id="eS" placeholder="Stil"></label><label><span id="lK"></span><select id="eK" aria-label="Tonart"></select></label></div>
 <div id="rawL"></div><textarea id="src" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></details>
 <p id="info"></p><div id="prev"></div><div id="insp"></div><div id="kb"></div></section>
-<section id="library" class="page" hidden>
- <div class="library-heading"><div><h1 id="libraryTitle"></h1><p id="libraryHelp"></p></div><button id="newLibraryChart" class="library-primary"></button></div>
- <div class="library-workspace">
-  <label class="library-field"><span id="libraryCollectionLabel"></span><select id="collectionSelect" aria-label="Chart list"></select></label>
-  <details class="library-list-tools"><summary id="libraryListToolsLabel"></summary><div class="library-list-menu"><button id="newCollection"></button><button id="renameCollection"></button><button id="deleteCollection"></button></div></details>
- </div>
- <div class="library-search-row"><input id="librarySearch" type="search" autocomplete="off"><button id="favoritesOnly" type="button" aria-pressed="false"></button></div>
- <div class="library-filters">
-  <label class="library-field"><span id="librarySortLabel"></span><select id="librarySort" aria-label="Sort charts"></select></label>
-  <label class="library-field"><span id="composerFilterLabel"></span><select id="composerFilter" aria-label="Filter by composer or artist"></select></label>
-  <label class="library-field"><span id="styleFilterLabel"></span><select id="styleFilter" aria-label="Filter by style"></select></label>
- </div>
- <div class="library-results-heading"><p id="libraryCount"></p><details class="library-data-tools"><summary id="libraryDataToolsLabel"></summary><div class="library-data-menu"><button id="importCharts"></button><input id="libraryFile" type="file" accept=".chart,application/json"><button id="exportDatabase"></button><button id="importDatabase"></button><input id="databaseFile" type="file"></div></details></div>
- <p id="libraryMsg" role="status"></p><div id="libraryCharts"></div>
-</section>
 <footer id="imprint" class="imprint"><span id="imprintLabel">Verantwortlich:</span> <span id="imprintName">Tim Neuberger</span> · <a href="mailto:tim@bonnytones.de">tim@bonnytones.de</a></footer>
+</main></div>
 <script>
 let lang="de";try{lang=localStorage.getItem("irvLang")||(navigator.language.startsWith("de")?"de":"en")}catch(e){}
 const t=(de,en)=>lang==="en"?en:de;
@@ -317,7 +353,7 @@ function draw(){
  $("road").replaceChildren();
  rows.forEach((r,i)=>(r.sect||[]).forEach(s=>{const b=document.createElement("button");b.textContent=s;b.onclick=()=>$("r"+i).scrollIntoView({behavior:"smooth"});$("road").append(b)}));
  // pick one or two columns, whichever gives larger chords
- const box=$("chart"),aw=innerWidth-20,ah=Math.max(150,innerHeight-box.getBoundingClientRect().top-scrollY-10);
+ const workspace=$("workspace"),box=$("chart"),aw=workspace.clientWidth-20,ah=Math.max(150,workspace.clientHeight-(box.getBoundingClientRect().top-workspace.getBoundingClientRect().top)-10);
  const height=a=>a.reduce((s,r)=>s+(H+6)/1000+r.gap*.006,0);
  let cols=[rows],w=Math.min(aw,ah/height(rows));
  if(!big&&rows.length>5){
@@ -443,7 +479,7 @@ $("pdf").onclick=async()=>{if(!song)return;try{const a=document.createElement("a
  catch(e){alert(t("Das PDF konnte nicht erstellt werden.","The PDF could not be created."))}};
 let wasBig=false;addEventListener("beforeprint",()=>{wasBig=big;if(big){big=false;draw()}});addEventListener("afterprint",()=>{if(wasBig){big=true;draw()}});
 addEventListener("resize",()=>song&&!$("viewer").hidden&&draw());
-function view(v){for(const[id,s]of[["help","start"],["viewerTab","viewer"],["make","editor"],["libraryBtn","library"]]){if(s===v)$(id).setAttribute("aria-current","page");else $(id).removeAttribute("aria-current")}for(const s of["start","viewer","editor","library"])$(s).hidden=s!==v;$("vc").hidden=v!=="viewer"||!song;scrollTo(0,0)}
+function view(v){for(const[id,s]of[["help","start"],["viewerTab","viewer"],["make","editor"]]){if(s===v)$(id).setAttribute("aria-current","page");else $(id).removeAttribute("aria-current")}for(const s of["start","viewer","editor"])$(s).hidden=s!==v;$("vc").hidden=v!=="viewer"||!song;$("workspace").scrollTop=0}
 const opts=(id,a)=>$(id).replaceChildren(...a.map(x=>new Option(x[1],x[0])));
 opts("eK","C Db D Eb E F Gb G Ab A Bb B A- Bb- B- C- C#- D- Eb- E- F- F#- G- G#-".split(" ").map(k=>[k,acc(k).replace("-","m")]));
 let draft={parts:null,book:true,data:""};
@@ -559,7 +595,7 @@ function fill(s){
 }
 const blank=()=>({parts:null,book:true,title:"",composer:"",style:"",key:"C",data:"T44|    |    |    |    |    |    |    |Z"});
 let trn=0;
-const fit=()=>{if(!$("editor").hidden)$("editor").style.height=innerHeight-document.querySelector("header").offsetHeight-1+"px"};
+const fit=()=>{if(!$("editor").hidden)$("editor").style.height=$("workspace").clientHeight-1+"px"};
 addEventListener("resize",fit);
 function openEditor(s){view("editor");$("editor").classList.remove("new-chart");fit();if(s){fill(s);trn=0}updateEditorTarget();preview();keys();$("eTr").textContent=t("Transponieren","Transpose")+(trn?" "+(trn>0?"+":"")+trn:"")}
 function openChartInViewer(s){
@@ -679,7 +715,7 @@ async function saveListSongs(songs){
   const c=libraryData.collections.find(item=>item.id===$("listCollection").value)||activeCollection();
   if(!c)throw Error(t("Erstelle zuerst eine Chartliste in der Bibliothek.","Create a chart list in the library first."));
   const createdAt=Date.now();c.charts.push(...songs.map(song=>({id:makeId(),song,favorite:false,createdAt})));
-  await writeDatabase(libraryData);selectedCollectionId=c.id;selectedListSongs.clear();showList();
+  await writeDatabase(libraryData);selectedCollectionId=c.id;selectedListSongs.clear();renderLibrary();showList();
   $("listSaveMsg").textContent=t("Gespeichert in „","Saved to “")+c.name+"”: "+songs.length;
  }catch(e){$("listSaveMsg").textContent=t("Speichern fehlgeschlagen: ","Save failed: ")+e.message}
 }
@@ -691,6 +727,7 @@ function renderLibrary(){
  $("renameCollection").disabled=!collection;$("deleteCollection").disabled=!collection;
  $("importCharts").disabled=!collection;
  $("newLibraryChart").disabled=!collection;
+ $("randomChart").disabled=!collection?.charts.length;
  const favoritesActive=$("favoritesOnly").dataset.active==="true";
  $("favoritesOnly").setAttribute("aria-pressed",String(favoritesActive));
  $("favoritesOnly").setAttribute("aria-label",t(favoritesActive?"Alle Charts anzeigen":"Nur Favoriten anzeigen",favoritesActive?"Show all charts":"Show favorites only"));
@@ -758,7 +795,7 @@ function renderLibrary(){
   box.append(message);return;
  }
  for(const entry of charts){
-  const card=document.createElement("div");card.className="library-card";
+  const card=document.createElement("div");card.className="library-card";card.dataset.chartId=entry.id;
   const details=document.createElement("div"),title=document.createElement("strong"),sub=document.createElement("small");
   details.className="library-card-main";
   title.textContent=entry.song.title||t("Ohne Titel","Untitled");
@@ -786,11 +823,6 @@ function renderLibrary(){
   actions.append(favorite,open,tools);card.append(details,actions);box.append(card);
  }
 }
-async function refreshLibrary(){
- try{await ensureLibrary();renderLibrary();libraryStatus("")}
- catch(e){libraryStatus(t("Fehler beim Öffnen der Bibliothek: ","Could not open library: ")+e.message)}
-}
-$("libraryBtn").onclick=()=>{view("library");refreshLibrary()};
 $("collectionSelect").onchange=()=>{selectedCollectionId=$("collectionSelect").value;renderLibrary()};
 $("librarySearch").oninput=renderLibrary;
 $("librarySort").onchange=renderLibrary;
@@ -798,6 +830,14 @@ $("composerFilter").onchange=renderLibrary;
 $("styleFilter").onchange=renderLibrary;
 $("favoritesOnly").onclick=()=>{$("favoritesOnly").dataset.active=$("favoritesOnly").dataset.active==="true"?"false":"true";renderLibrary()};
 $("newLibraryChart").onclick=openNewChart;
+$("randomChart").onclick=()=>{
+ const collection=activeCollection(),cards=[...$("libraryCharts").querySelectorAll(".library-card")];
+ if(!collection||!cards.length){libraryStatus(t("Keine passenden Charts für die Zufallsauswahl.","No matching charts for a random pick."));return}
+ const card=cards[Math.floor(Math.random()*cards.length)],entry=collection.charts.find(chart=>chart.id===card.dataset.chartId);
+ if(!entry){libraryStatus(t("Das Chart konnte nicht gefunden werden. Bitte aktualisiere die Bibliothek.","Could not find that chart. Refresh the library and try again."));return}
+ editingLibraryChartId=entry.id;editingLibraryCollectionId=collection.id;selectedCollectionId=collection.id;
+ libraryStatus("");openChartInViewer(entry.song);
+};
 $("newCollection").onclick=async()=>{
  const name=prompt(t("Name der neuen Chartliste:","Name for the new chart list:"));if(name===null)return;
  if(!name.trim()){libraryStatus(t("Bitte einen Namen eingeben.","Enter a name."));return}
@@ -849,7 +889,7 @@ $("saveLibrary").onclick=async()=>{
   const song=current(),source=libraryData.collections.find(c=>c.id===editingLibraryCollectionId),entry=source?.charts.find(c=>c.id===editingLibraryChartId);
   if(entry){entry.song=song;if(source!==collection){source.charts=source.charts.filter(c=>c.id!==entry.id);collection.charts.push(entry)}}
   else{const created={id:makeId(),song,favorite:false,createdAt:Date.now()};collection.charts.push(created);editingLibraryChartId=created.id}
-  selectedCollectionId=collection.id;editingLibraryCollectionId=collection.id;await writeDatabase(libraryData);
+  selectedCollectionId=collection.id;editingLibraryCollectionId=collection.id;await writeDatabase(libraryData);renderLibrary();
   $("info").textContent=t("In „","Saved in “")+collection.name+t("“ gespeichert.","“.");
  }catch(e){$("info").textContent=t("Speichern fehlgeschlagen: ","Save failed: ")+e.message}
 };
@@ -874,10 +914,10 @@ $("make").onclick=()=>{editingLibraryChartId="";editingLibraryCollectionId="";op
 $("s2").onclick=openNewChart;
 $("file").onchange=async e=>{const f=e.target.files[0];if(f){view("viewer");$("url").value=await f.text();load()}e.target.value=""};
 const UI={imprintLabel:["Verantwortlich:","Responsible:"],viewerTab:["Viewer","Viewer"],newChartHeading:["Neues Chart","New chart"],listBtn:["Playlist","Playlist"],exp:["Datei","File"],save:["Chart-Datei speichern","Save chart file"],copy:["iReal-Link kopieren","Copy iReal link"],metaL:["Titel, Tonart und Textansicht","Title, key and text view"],ioT:["Öffnen und Exportieren","Open and export"],ioD:["Öffnet iReal-Links (auch Playlists) und .chart-Dateien. Exportiert als .chart-Datei (zum Weiterbearbeiten), als PDF (zum Lesen) oder als iReal-Link.","Opens iReal links (including playlists) and .chart files. Exports as a .chart file (for further editing), PDF (for reading) or iReal link."],fileS:["Datei öffnen …","Open file …"],fileL:["Gespeicherte Datei wählen …","Choose saved file …"],lT:["Titel","Title"],lC:["Komponist","Composer"],lS:["Stil","Style"],lK:["Tonart","Key"],help:["Start","Start"],edit:["Öffnen / importieren","Open / import"],make:["Editor","Editor"],dark:["Dunkel","Dark"],full:["Vollbild","Full screen"],go:["Chart anzeigen","Show chart"],new:["Neu","New"],show:["Im Viewer zeigen","Show in viewer"],s1:["Chart anzeigen","Show chart"],demo:["Demo-Chart laden","Load demo chart"],s2:["Neues Chart erstellen","Create new chart"]};
-Object.assign(UI,{libraryBtn:["Bibliothek","Library"],libraryTitle:["Deine Chart-Bibliothek","Your chart library"],libraryHelp:["Finde und öffne deine gespeicherten Charts. Sortiere und filtere sie nach Titel, Komponist oder Stil.","Find and open your saved charts. Sort and filter them by title, composer, or style."],newLibraryChart:["+ Neues Chart","+ New chart"],libraryCollectionLabel:["Chartliste","Chart list"],libraryListToolsLabel:["Listen verwalten","Manage lists"],librarySortLabel:["Sortieren nach","Sort by"],composerFilterLabel:["Komponist / Künstler","Composer / artist"],styleFilterLabel:["Stil","Style"],libraryDataToolsLabel:["Import & Sicherung","Import & backup"],newCollection:["Neue Chartliste","New chart list"],renameCollection:["Umbenennen","Rename"],deleteCollection:["Löschen","Delete"],importCharts:[".chart-Liste importieren","Import .chart list"],exportDatabase:["Bibliothek sichern (.cvdb)","Back up library (.cvdb)"],importDatabase:["Backup wiederherstellen (.cvdb)","Restore backup (.cvdb)"],saveLibrary:["In Bibliothek speichern","Save to library"],listTargetLabel:["Speichern in","Save to"],saveSelectedSongs:["Ausgewählte speichern","Save selected"],saveAllSongs:["Alle speichern","Save all"]});
-Object.assign(UI,{welcomeIntro:["Füge einen iReal-Link ein, öffne eine Datei oder probiere zuerst das Demo-Chart aus.","Paste an iReal link, open a file, or try the demo first."],moreHelpLabel:["Weitere Funktionen und Hilfe","More features and help"],s2:["Neues Chart erstellen","Create new chart"],exp:["Export .chart","Export .chart"],save:["Export .chart","Export .chart"],ioT:["Datei öffnen und exportieren","Open and export files"],ioD:["Öffne iReal-Links oder .chart-Dateien. „In Bibliothek speichern“ bleibt in diesem Browser. Export .chart teilt einzelne Charts; .cvdb sichert die ganze Bibliothek.","Open iReal links or .chart files. “Save to library” stays in this browser. Export .chart to share charts; .cvdb backs up the whole library."],libraryHelp:["Finde und öffne deine gespeicherten Charts. Sortiere und filtere sie nach Titel, Komponist oder Stil.","Find and open your saved charts. Sort and filter them by title, composer, or style."],importCharts:["Charts aus .chart importieren","Import charts from .chart"],exportDatabase:["Bibliothek sichern (.cvdb)","Back up library (.cvdb)"],importDatabase:["Backup wiederherstellen (.cvdb)","Restore backup (.cvdb)"],listTargetLabel:["Speichern in Chartliste","Save to chart list"],saveAllSongs:["Alle Songs speichern","Save all songs"],editorTargetLabel:["Speichern in Chartliste","Save to chart list"]});
+Object.assign(UI,{libraryTitle:["Bibliothek","Library"],libraryHelp:["Deine Charts bleiben hier links immer griffbereit.","Your charts stay ready to browse here."],randomChart:["Zufall","Random"],newLibraryChart:["+ Chart","+ Chart"],libraryCollectionLabel:["Chartliste","Chart list"],libraryListToolsLabel:["Listen verwalten","Manage lists"],librarySortLabel:["Sortieren nach","Sort by"],composerFilterLabel:["Komponist / Künstler","Composer / artist"],styleFilterLabel:["Stil","Style"],libraryDataToolsLabel:["Import & Sicherung","Import & backup"],newCollection:["Neue Chartliste","New chart list"],renameCollection:["Umbenennen","Rename"],deleteCollection:["Löschen","Delete"],importCharts:[".chart-Liste importieren","Import .chart list"],exportDatabase:["Bibliothek sichern (.cvdb)","Back up library (.cvdb)"],importDatabase:["Backup wiederherstellen (.cvdb)","Restore backup (.cvdb)"],saveLibrary:["In Bibliothek speichern","Save to library"],listTargetLabel:["Speichern in","Save to"],saveSelectedSongs:["Ausgewählte speichern","Save selected"],saveAllSongs:["Alle speichern","Save all"]});
+Object.assign(UI,{welcomeIntro:["Füge einen iReal-Link ein, öffne eine Datei oder probiere zuerst das Demo-Chart aus.","Paste an iReal link, open a file, or try the demo first."],moreHelpLabel:["Weitere Funktionen und Hilfe","More features and help"],s2:["Neues Chart erstellen","Create new chart"],exp:["Export .chart","Export .chart"],save:["Export .chart","Export .chart"],ioT:["Datei öffnen und exportieren","Open and export files"],ioD:["Öffne iReal-Links oder .chart-Dateien. „In Bibliothek speichern“ bleibt in diesem Browser. Export .chart teilt einzelne Charts; .cvdb sichert die ganze Bibliothek.","Open iReal links or .chart files. “Save to library” stays in this browser. Export .chart to share charts; .cvdb backs up the whole library."],importCharts:["Charts aus .chart importieren","Import charts from .chart"],exportDatabase:["Bibliothek sichern (.cvdb)","Back up library (.cvdb)"],importDatabase:["Backup wiederherstellen (.cvdb)","Restore backup (.cvdb)"],listTargetLabel:["Speichern in Chartliste","Save to chart list"],saveAllSongs:["Alle Songs speichern","Save all songs"],editorTargetLabel:["Speichern in Chartliste","Save to chart list"]});
 const PH={url:["irealb://… hier einfügen","paste irealb://… here"],url0:["Deinen iReal-Link hier einfügen","Paste your iReal link here"],eT:["Titel","Title"],eC:["Nachname Vorname","Last name First name"],eS:["Stil","Style"],librarySearch:["Charts suchen","Search charts"]};
-const ARIA={primaryNav:["Hauptnavigation","Main navigation"],songs:["Song","Song"],down:["Halbton tiefer","Semitone down"],up:["Halbton höher","Semitone up"],key:["Tonart","Key"],url:["iReal-URL","iReal URL"],file:["Datei öffnen","Open file"],eK:["Tonart","Key"],src:["Akkordfolge","Chord progression"],collectionSelect:["Chartliste","Chart list"],librarySearch:["Bibliothek durchsuchen","Search library"],librarySort:["Charts sortieren","Sort charts"],composerFilter:["Nach Komponist oder Künstler filtern","Filter by composer or artist"],styleFilter:["Nach Stil filtern","Filter by style"],favoritesOnly:["Nur Favoriten anzeigen","Show favorites only"],listCollection:["Chartliste zum Speichern","Chart list to save to"],editorCollection:["Chartliste zum Speichern","Save to chart list"]};
+const ARIA={primaryNav:["Hauptnavigation","Main navigation"],songs:["Song","Song"],down:["Halbton tiefer","Semitone down"],up:["Halbton höher","Semitone up"],key:["Tonart","Key"],url:["iReal-URL","iReal URL"],file:["Datei öffnen","Open file"],eK:["Tonart","Key"],src:["Akkordfolge","Chord progression"],collectionSelect:["Chartliste","Chart list"],librarySearch:["Bibliothek durchsuchen","Search library"],librarySort:["Charts sortieren","Sort charts"],composerFilter:["Nach Komponist oder Künstler filtern","Filter by composer or artist"],styleFilter:["Nach Stil filtern","Filter by style"],favoritesOnly:["Nur Favoriten anzeigen","Show favorites only"],randomChart:["Zufälliges Chart zum Üben öffnen","Open a random chart for practice"],newLibraryChart:["Neues Chart erstellen","Create a new chart"],listCollection:["Chartliste zum Speichern","Chart list to save to"],editorCollection:["Chartliste zum Speichern","Save to chart list"]};
 const START=[...$("start").querySelectorAll("h1,h2,ul")].map(e=>[e,e.innerHTML]);
 const EN=["Welcome",`<li><b>Open:</b> paste an iReal link above and tap “Show chart”, or choose a saved file with “Open file …”.</li>
 <li><b>Key:</b> transpose with − / + or the menu. ♯/♭ switches between sharp and flat spelling.</li>
@@ -885,7 +925,7 @@ const EN=["Welcome",`<li><b>Open:</b> paste an iReal link above and tap “Show 
 <li><b>Playlists:</b> search and switch songs with “Playlist”. Search only filters what is shown; select songs or “Select all songs”, then save them to a chart list in the library.</li>
 <li><b>Write:</b> “Editor” opens the current chart. For a new chart, enter its title and key first. In “Basic”, tap a cell and choose a root and chord type; “Advanced” has more symbols and bars.</li>
 <li><b>Save:</b> “Save to library” stores in the selected browser list. “Export .chart” creates a shareable/editable chart file; “Back up library (.cvdb)” exports all lists.</li>
-<li><b>Library:</b> sort and filter charts by title, composer, or style, mark favorites, and manage chart lists.</li>`,"Where to find charts",`<li>Open the <a href="https://forums.irealpro.com" target="_blank" rel="noopener">iReal Pro forum</a> and search for the song title. Downloading needs no account.</li>
+<li><b>Library:</b> it stays open on the left. Sort and filter charts, mark favorites, and manage lists. “Random” opens a chart for practice.</li>`,"Where to find charts",`<li>Open the <a href="https://forums.irealpro.com" target="_blank" rel="noopener">iReal Pro forum</a> and search for the song title. Downloading needs no account.</li>
 <li>Press and hold the song link in the post (on a computer: right-click) and choose “Copy link”. A short tap would open iReal Pro.</li>
 <li>Paste the link above and tap “Start”. Playlists work too.</li>
 <li>Your own songs from iReal Pro: Share → export chord chart → iReal Pro format, mail it to yourself and copy the link.</li>
@@ -904,7 +944,7 @@ function setLang(){
  updateOpenLabel();
  if(!$("editor").hidden)preview();
  if(!$("viewer").hidden&&song)draw();
- if(!$("library").hidden)renderLibrary();
+ if(libraryData)renderLibrary();
 }
 $("lang").onclick=()=>{lang=t("en","de");try{localStorage.setItem("irvLang",lang)}catch(e){}setLang()};
 let st={},d0;try{st=JSON.parse(localStorage.getItem("irv"))||{};d0=JSON.parse(localStorage.getItem("irvDraft"))}catch(e){}
@@ -913,13 +953,11 @@ fill(d0||blank());document.body.className=st.d||"";
 setLang();
 last=st;
 async function openInitialPage(){
+ view("start");
  try{
   await ensureLibrary();
-  if(libraryData.collections.some(collection=>collection.charts.length)){
-   view("library");renderLibrary();return;
-  }
- }catch(e){view("library");libraryStatus(t("Fehler beim Öffnen der Bibliothek: ","Could not open library: ")+e.message);return}
- view("start");
+  renderLibrary();
+ }catch(e){libraryStatus(t("Fehler beim Öffnen der Bibliothek: ","Could not open library: ")+e.message)}
 }
 openInitialPage();
 </script></body></html>
