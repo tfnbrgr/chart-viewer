@@ -15,7 +15,7 @@ The `irealb://` format is not publicly documented by its vendor. The viewer deco
 ## Chart library and database files
 The **Library** stores chart lists and charts in the browser's IndexedDB storage for this site. This storage is local to the browser and site origin; it is not synchronized between devices. Use **Export database** to download a `.cvdb` backup and **Import database** to restore it. Importing a `.cvdb` replaces the library currently stored in that browser, after confirmation.
 
-A `.cvdb` file is UTF-8 JSON with `format: "chartviewer-database"`, `version: 1`, and a `collections` array. Each collection has an `id`, `name`, and `charts` array; each chart entry has an `id` and a `song` object using the viewer's existing chart data fields. The Library can also import the existing `.chart` song-list format into the selected chart list. A playlist's **Song list** panel can save selected songs or all songs to a chosen chart list.
+A `.cvdb` file is UTF-8 JSON with `format: "chartviewer-database"`, `version: 1`, and a `collections` array. Each collection has an `id`, `name`, and `charts` array; each chart entry has an `id` and a `song` object using the viewer's existing chart data fields. The Library can also import the existing `.chart` song-list format into the selected chart list. A playlist's **Playlist** panel can save selected songs or all songs to a chosen chart list.
 
 The library supports sorting by title, composer/artist, style, or date added, plus search and composer/artist or style filters. Charts can be marked as favorites. Favorite status and date added are stored as optional chart-entry fields in `.cvdb` backups; older version 1 backups without these fields remain supported.
 
